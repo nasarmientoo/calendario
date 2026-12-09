@@ -1,0 +1,26 @@
+CARPETA DE FOTOS DEL CALENDARIO
+================================
+
+Deja aquí las fotos con estos nombres exactos (sirve .jpg, .jpeg, .png o .webp).
+La página las detecta sola: no hay que tocar el código.
+
+  ella.jpg    → tu cara. Recorte CUADRADO con la cara centrada y ocupando casi todo.
+  el.jpg      → la cara de tu novio, igual que la anterior.
+                Aparecen en la cabina del telesférico y en los muñecos que esquían
+                (con el gorro de papel encima, como en un collage).
+
+  fondo.jpg   → una foto (paisaje, montaña, una foto vuestra…). Se verá en blanco
+                y negro en el cielo, debajo de los garabatos de colores.
+                Mejor horizontal o cuadrada.
+
+  dia1.jpg … dia7.jpg  → (opcional) una foto para la pista de cada día.
+                Aparece como polaroid dentro de la hoja de la pista.
+                Puedes añadir un texto debajo en el campo "pie" de PISTAS
+                dentro de index.html.
+
+Si falta alguna foto no pasa nada: se usa el dibujo.
+
+Consejo para las caras: usa una web gratuita de "quitar fondo" o simplemente
+recorta un cuadrado con la cara bien centrada; la página la recorta en círculo.
+
+Al subir la página a internet, sube también esta carpeta "fotos" junto al index.html.

@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c7a272">
+<title>Cuenta atrás para tu cumpleaños</title>
+
+<!-- Tipografías "analógicas": máquina de escribir, rotulador, letra a mano y titular de revista -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@500;700&family=Caveat+Brush&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================================
+   1. VARIABLES — paleta de papelería vintage
+   El diseño base mide 1220 × 2712 px; --u = "1 px de diseño" escalado.
+   ========================================================================= */
+:root{
+  --kraft:#c7a272;
+  --paper:#fbf6ea;
+  --ink:#1f1d1b;
+  --pen:#2a3a6b;          /* tinta de boli azul */
+  --red:#d63b2f;
+  --red-dark:#9e2a21;
+  --mustard:#e3a92f;
+  --teal:#2f8f8a;
+  --green:#2f5d3f;
+  --navy:#26324a;
+  --pink:#f09bb0;
+  --tape:rgba(241,229,196,.93);
+
+  /* Textura de papel kraft (fibras) y grano fotográfico, generados con SVG */
+  --kraft-tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .08  1.4 0 0 0 -.56'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>");
+  --grain-tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -.72'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>");
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:'Special Elite','Courier New',monospace;
+  color:var(--ink);
+  background:#8c6f4b var(--kraft-tex);
+  display:flex;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.page{
+  position:relative;width:100%;max-width:540px;
+  container-type:inline-size;
+  background:var(--kraft) var(--kraft-tex);
+  box-shadow:0 0 50px rgba(30,18,6,.55);
+  overflow:hidden;
+}
+.page *{ --u: calc(100cqw / 1220); }
+.scene{display:block;width:100%;height:auto;aspect-ratio:1220/2712;user-select:none}
+
+/* Grano fotográfico sobre toda la página (sensación de impresión / foto) */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.28;background-image:var(--grain-tex)}
+
+/* =========================================================================
+   2. HEADER — recortes de papel, banderines de fieltro y cinta de carrocero
+   ========================================================================= */
+.hero{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  padding:calc(50*var(--u)) calc(40*var(--u)) 0;
+  text-align:center;pointer-events:none;
+}
+.hero > *{pointer-events:auto}
+
+/* Etiqueta tipo rotuladora Dymo */
+.eyebrow span{
+  display:inline-block;
+  font-family:'Special Elite',monospace;font-size:calc(25*var(--u));
+  letter-spacing:.2em;text-transform:uppercase;
+  color:#f4f1ea;background:#1f1d1b;
+  padding:calc(9*var(--u)) calc(24*var(--u));border-radius:calc(6*var(--u));
+  text-shadow:0 1px 0 rgba(255,255,255,.25);
+  transform:rotate(-1.5deg);
+  box-shadow:calc(2*var(--u)) calc(4*var(--u)) calc(6*var(--u)) rgba(40,25,8,.35);
+}
+
+/* Título: cada palabra es un recorte distinto */
+.title{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:calc(12*var(--u)) calc(14*var(--u));
+  margin:calc(22*var(--u)) 0 calc(6*var(--u));
+  line-height:1;font-weight:400;
+}
+.title .br{flex-basis:100%;height:0}
+.w{display:inline-block;filter:drop-shadow(calc(3*var(--u)) calc(6*var(--u)) calc(5*var(--u)) rgba(50,30,10,.38));animation:stick .7s cubic-bezier(.34,1.56,.64,1) both}
+.w > span{
+  display:inline-block;padding:calc(10*var(--u)) calc(22*var(--u)) calc(12*var(--u));
+  clip-path:polygon(0 6%,8% 0,35% 4%,62% 0,100% 5%,97% 48%,100% 95%,70% 100%,40% 96%,12% 100%,0 94%,3% 50%);
+}
+.w1{transform:rotate(-3deg);animation-delay:.05s}
+.w1 > span{background:var(--paper);font-family:'Abril Fatface',serif;font-size:calc(72*var(--u))}
+.w2{transform:rotate(2.5deg);animation-delay:.15s}
+.w2 > span{background:var(--red);color:var(--paper);font-family:'Caveat Brush',cursive;font-size:calc(88*var(--u));padding-top:calc(4*var(--u))}
+.w3{transform:rotate(-1deg);animation-delay:.25s}
+.w3 > span{background:#ece4cf repeating-linear-gradient(0deg,transparent 0 calc(10*var(--u)),rgba(0,0,0,.05) calc(10*var(--u)) calc(11*var(--u)));font-family:'Special Elite',monospace;font-size:calc(56*var(--u))}
+.w4{transform:rotate(-8deg);animation-delay:.35s}
+.w4 > span{background:var(--mustard);font-family:'Caveat Brush',cursive;font-size:calc(80*var(--u));border-radius:50%;clip-path:none;padding:calc(14*var(--u)) calc(30*var(--u))}
+.w5{transform:rotate(1.5deg);animation-delay:.45s;position:relative}
+.w5 > span{background:var(--pink);color:var(--navy);font-family:'Abril Fatface',serif;font-size:calc(80*var(--u))}
+.w5::after{ /* trocito de washi tape */
+  content:"";position:absolute;top:calc(-14*var(--u));right:calc(-18*var(--u));
+  width:calc(110*var(--u));height:calc(34*var(--u));transform:rotate(28deg);
+  background:repeating-linear-gradient(90deg,rgba(47,143,138,.85) 0 calc(10*var(--u)),rgba(251,246,234,.85) calc(10*var(--u)) calc(20*var(--u)));
+}
+@keyframes stick{from{opacity:0;scale:1.35}to{opacity:1;scale:1}}
+
+/* Banderines (contador) colgados de cordel */
+.countdown{position:relative;display:flex;justify-content:center;gap:calc(26*var(--u));padding-top:calc(14*var(--u))}
+.twine{position:absolute;top:0;left:calc(-40*var(--u));width:calc(1220*var(--u));height:calc(70*var(--u));overflow:visible;pointer-events:none}
+.cd-wrap{
+  filter:drop-shadow(calc(3*var(--u)) calc(6*var(--u)) calc(5*var(--u)) rgba(50,30,10,.4));
+  transform-origin:50% 0;animation:swing 4.2s ease-in-out infinite;
+}
+.cd-wrap:nth-child(2){margin-top:calc(6*var(--u));animation-delay:-1s}
+.cd-wrap:nth-child(3){margin-top:calc(22*var(--u));animation-delay:-2.2s}
+.cd-wrap:nth-child(4){margin-top:calc(22*var(--u));animation-delay:-.5s}
+.cd-wrap:nth-child(5){margin-top:calc(6*var(--u));animation-delay:-3s}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.cd{
+  width:calc(190*var(--u));height:calc(170*var(--u));
+  clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%);
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:calc(16*var(--u));
+  background-image:var(--grain-tex);
+}
+.cd-wrap:nth-child(2) .cd{background-color:var(--green)}
+.cd-wrap:nth-child(3) .cd{background-color:var(--red)}
+.cd-wrap:nth-child(4) .cd{background-color:var(--navy)}
+.cd-wrap:nth-child(5) .cd{background-color:#b8811c}
+.cd-num{
+  font-family:'Abril Fatface',serif;font-size:calc(78*var(--u));line-height:1;
+  font-variant-numeric:tabular-nums;display:inline-block;
+  /* purpurina plateada */
+  background:
+    radial-gradient(circle,#fff 30%,transparent 42%) 0 0/calc(7*var(--u)) calc(7*var(--u)),
+    radial-gradient(circle,#9e978a 25%,transparent 40%) calc(3*var(--u)) calc(3*var(--u))/calc(9*var(--u)) calc(9*var(--u)),
+    linear-gradient(160deg,#fff 0%,#d9d3c6 40%,#fff 55%,#bdb5a5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cd-num.tick{animation:tick .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tick{0%{transform:translateY(-30%) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.cd-lbl{font-family:'Special Elite',monospace;font-size:calc(21*var(--u));color:#f4eedf;letter-spacing:.12em;margin-top:calc(4*var(--u))}
+.cd-message{
+  font-family:'Caveat Brush',cursive;font-size:calc(70*var(--u));line-height:1.1;
+  background:var(--paper);color:var(--red);
+  padding:calc(16*var(--u)) calc(40*var(--u));margin-top:calc(26*var(--u));
+  transform:rotate(-2deg);
+  box-shadow:calc(3*var(--u)) calc(6*var(--u)) calc(10*var(--u)) rgba(50,30,10,.35);
+}
+
+/* Cinta de carrocero con texto a mano */
+.tape-pill{
+  margin-top:calc(20*var(--u));
+  font-family:'Caveat',cursive;font-weight:700;font-size:calc(40*var(--u));line-height:1.1;
+  color:var(--ink);background:var(--tape);
+  padding:calc(8*var(--u)) calc(50*var(--u));border:0;cursor:pointer;
+  transform:rotate(-2deg);
+  clip-path:polygon(0 0,100% 0,98% 18%,100% 36%,98% 54%,100% 72%,98% 88%,100% 100%,0 100%,2% 84%,0 66%,2% 48%,0 30%,2% 14%);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.tape-pill:active{transform:rotate(-2deg) scale(.95)}
+
+/* =========================================================================
+   3. ESCENA SVG
+   ========================================================================= */
+.trail-crayon{fill:none;stroke:#bfd6e8;stroke-width:44;stroke-linecap:round;opacity:.75}
+.trail-pencil{fill:none;stroke:#5d6b80;stroke-width:4;stroke-dasharray:16 12;stroke-linecap:round}
+.twine-w{fill:none;stroke:#fbf6ea;stroke-width:7;stroke-linecap:round}
+.twine-r{fill:none;stroke:#c8352b;stroke-width:7;stroke-dasharray:7 7}
+.tower{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.prog{fill:none;stroke-linecap:round}
+.prog.cable-seg{stroke:transparent}
+.prog.ski-seg{stroke:var(--red);stroke-width:7;opacity:.85}
+
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+.twinkle{animation:twinkle 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+
+/* =========================================================================
+   4. CASAS — recortes de papel estampado
+   (los elementos animados van envueltos en <g> con su propio translate,
+   porque el transform de CSS reemplaza al atributo transform de SVG)
+   ========================================================================= */
+.house{cursor:pointer;outline:none}
+.house.locked{cursor:not-allowed}
+.house .bob{
+  transform-box:fill-box;transform-origin:50% 100%;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.house:not(.locked):hover .bob,
+.house:not(.locked):focus-visible .bob{transform:translateY(-10px) rotate(-1.5deg)}
+.house:not(.locked):active .bob{transform:scale(.97)}
+
+/* Bloqueadas: papel desteñido + cinta */
+.house.locked .h-paper{filter:url(#paper-gray)}
+.house.locked .h-ink{opacity:.45}
+.lock-tape{display:none;transform-box:fill-box;transform-origin:center}
+.house.locked .lock-tape{display:block}
+.house.just-unlocked .lock-tape{display:block;animation:peel 1.2s .3s both}
+@keyframes peel{
+  0%{transform:none;opacity:1}
+  30%{transform:translate(20px,-30px) rotate(10deg);opacity:1}
+  100%{transform:translate(260px,-120px) rotate(40deg);opacity:0}
+}
+
+/* Hoy: círculo de rotulador dibujándose + nota "¡hoy!" */
+.today-mark{display:none}
+.house.today .today-mark{display:block}
+.ring{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .5s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hoy-pop{transform-box:fill-box;transform-origin:center;animation:popIn .5s 1.7s cubic-bezier(.34,1.56,.64,1) both}
+.hoy-bob{animation:bob 2s 2.2s ease-in-out infinite}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hoy-text{font:400 62px 'Caveat Brush',cursive;fill:var(--red)}
+
+/* Humo de chimenea (garabato) */
+.smoke{display:none}
+.house.today .smoke{display:block}
+.smoke path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;animation:smoke 3.6s linear infinite;opacity:0}
+.smoke path:nth-child(2){animation-delay:1.2s}
+.smoke path:nth-child(3){animation-delay:2.4s}
+@keyframes smoke{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(18px,-90px);opacity:0}}
+
+/* Pegatina de corazón (visitada / encontrada) */
+.sticker{display:none;transform-box:fill-box;transform-origin:center}
+.house.visited .sticker{display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both}
+.sticker .heart-fill{fill:#f7d3d9}
+.house.found .sticker .heart-fill{fill:var(--red)}
+
+/* Banderín con la fecha */
+.pen-swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 4.6s ease-in-out infinite}
+.pen-num{font:400 42px 'Abril Fatface',serif;text-anchor:middle}
+.pen-small{font:400 15px 'Special Elite',monospace;fill:#f4eedf;text-anchor:middle;letter-spacing:.12em}
+.house.locked .pen-swing{animation:none}
+
+/* Cabaña final */
+.balloons{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* Sacudida al tocar una casa bloqueada */
+.house.shake .bob{animation:shake .55s}
+@keyframes shake{
+  0%,100%{transform:none}
+  20%{transform:translateX(-10px) rotate(-2deg)}
+  40%{transform:translateX(9px) rotate(2deg)}
+  60%{transform:translateX(-6px)}
+  80%{transform:translateX(4px)}
+}
+
+/* =========================================================================
+   5. LA PAREJA (muñecos de papel)
+   ========================================================================= */
+.gondola-sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite}
+.scarf{transform-box:fill-box;transform-origin:100% 0;animation:scarf .8s ease-in-out infinite alternate}
+@keyframes scarf{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.float-heart{transform-box:fill-box;transform-origin:center;animation:floatHeart 2.4s ease-in-out infinite}
+@keyframes floatHeart{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.12)}}
+
+/* Confeti de papel cayendo */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* =========================================================================
+   6. MODAL — hoja de cuaderno con cinta y sello
+   ========================================================================= */
+.modal{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px 18px;
+  visibility:hidden;transition:visibility 0s .6s;
+}
+.modal.open{visibility:visible;transition-delay:0s}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(36,24,10,.6);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  opacity:0;transition:opacity .45s ease;
+}
+.modal.open .modal-backdrop{opacity:1}
+
+.modal-card{
+  position:relative;width:min(100%,390px);
+  opacity:0;transform:translateY(90px) rotate(-7deg) scale(.9);
+  transition:transform .65s cubic-bezier(.34,1.4,.64,1),opacity .35s ease;
+  filter:drop-shadow(4px 18px 22px rgba(20,12,4,.45));
+}
+.modal.open .modal-card{opacity:1;transform:rotate(-1.2deg)}
+
+.sheet{
+  max-height:calc(100vh - 60px);overflow-x:hidden;overflow-y:auto;
+  padding:40px 22px 24px 58px;
+  background:
+    linear-gradient(90deg,transparent 42px,#e79c9c 42px,#e79c9c 44px,transparent 44px),
+    repeating-linear-gradient(180deg,#fdf9ef 0,#fdf9ef 31px,#c7d8e8 31px,#c7d8e8 32px);
+  clip-path:polygon(0 8px,5% 2px,11% 7px,18% 1px,26% 6px,33% 0,41% 6px,49% 2px,57% 7px,64% 1px,72% 6px,80% 0,88% 6px,95% 1px,100% 6px,100% 100%,0 100%);
+}
+.tape{position:absolute;top:-12px;width:96px;height:32px;z-index:2;opacity:.92}
+.tape-l{left:-14px;transform:rotate(-24deg);background:repeating-linear-gradient(90deg,#d63b2f 0 10px,#fbf6ea 10px 20px)}
+.tape-r{right:-14px;transform:rotate(20deg);background:repeating-linear-gradient(45deg,#2f8f8a 0 8px,#9fd0c9 8px 16px)}
+.modal.open .tape{animation:tapeIn .5s .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tapeIn{from{opacity:0;scale:1.6}to{opacity:.92;scale:1}}
+
+/* Sello postal */
+.stamp{
+  position:absolute;top:22px;right:18px;z-index:1;
+  width:74px;height:88px;
+  background:var(--red);color:var(--paper);
+  border:5px dotted #fdf9ef;outline:2px solid var(--red);outline-offset:-9px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(7deg);
+}
+.modal-card.final .stamp{background:var(--mustard);outline-color:var(--mustard);color:var(--ink)}
+.stamp small{font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.stamp b{font:400 38px/1 'Abril Fatface',serif}
+
+.modal-date{font-size:14px;color:#6b5d4d;letter-spacing:.06em;line-height:32px;padding-right:80px}
+.modal-title{font:400 32px/1.05 'Caveat Brush',cursive;color:var(--ink);padding-right:78px;margin:4px 0 10px}
+.polaroid{
+  display:none;background:#fff;padding:10px 10px 34px;margin:14px 0 6px;
+  transform:rotate(2.5deg);box-shadow:2px 6px 14px rgba(0,0,0,.25);width:82%;
+}
+.polaroid.show{display:block}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.polaroid figcaption{font:700 20px 'Caveat',cursive;text-align:center;margin-top:6px}
+.modal-clue{font:500 25px/32px 'Caveat',cursive;color:var(--pen)}
+.modal-clue span{display:inline-block}
+.modal.open .modal-clue span{animation:wordIn .5s calc(.45s + var(--d) * 45ms) both}
+@keyframes wordIn{from{opacity:0;transform:translateY(6px) rotate(-3deg)}to{opacity:1;transform:none}}
+.modal-sign{font:700 21px/32px 'Caveat',cursive;color:var(--red);margin-top:6px}
+
+.modal-actions{display:flex;align-items:center;gap:14px;margin-top:18px}
+.btn-found{
+  flex:1;border:0;cursor:pointer;
+  font:400 24px 'Caveat Brush',cursive;color:#fff;background:var(--red);
+  padding:10px 14px 8px;transform:rotate(-1.5deg);
+  box-shadow:0 0 0 4px #fff,3px 6px 10px rgba(0,0,0,.28);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.btn-found:active{transform:rotate(-1.5deg) scale(.94)}
+.btn-found.done{background:#f7d3d9;color:var(--red-dark)}
+.btn-close{border:0;background:none;cursor:pointer;font:700 22px 'Caveat',cursive;color:var(--ink);text-decoration:underline wavy var(--red) 2px;text-underline-offset:5px;padding:6px}
+.modal-x{position:absolute;top:10px;left:10px;width:32px;height:32px;border:0;background:none;font:700 30px/1 'Caveat',cursive;color:#8a7a68;cursor:pointer}
+
+/* Toast: tira de cinta */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;
+  transform:translate(-50%,40px) rotate(-2deg);opacity:0;pointer-events:none;
+  background:var(--tape);color:var(--ink);
+  font:700 21px/1.15 'Caveat',cursive;text-align:center;
+  padding:10px 30px;max-width:calc(100% - 32px);
+  clip-path:polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+}
+.toast.show{transform:translate(-50%,0) rotate(-2deg);opacity:1}
+
+.particle{position:fixed;z-index:70;pointer-events:none;line-height:1}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<main class="page" id="page">
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="hero">
+    <p class="eyebrow"><span>Adviento · 7 paradas</span></p>
+
+    <h1 class="title" aria-label="Cuenta atrás para tu cumpleaños">
+      <span class="w w1"><span>Cuenta</span></span>
+      <span class="w w2"><span>atrás</span></span>
+      <span class="w w3"><span>para</span></span>
+      <span class="br"></span>
+      <span class="w w4"><span>tu</span></span>
+      <span class="w w5"><span>cumpleaños</span></span>
+    </h1>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <svg class="twine" viewBox="0 0 1220 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 6 Q610 56 1220 6" fill="none" stroke="#fbf6ea" stroke-width="6"/>
+        <path d="M0 6 Q610 56 1220 6" fill="none" stroke="#c8352b" stroke-width="6" stroke-dasharray="6 6"/>
+      </svg>
+      <div class="cd-wrap"><div class="cd"><span class="cd-num" id="cd-d">0</span><span class="cd-lbl">días</span></div></div>
+      <div class="cd-wrap"><div class="cd"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">horas</span></div></div>
+      <div class="cd-wrap"><div class="cd"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">min</span></div></div>
+      <div class="cd-wrap"><div class="cd"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">seg</span></div></div>
+    </div>
+
+    <button class="tape-pill" id="pill" type="button">…</button>
+  </header>
+
+  <!-- ============================ ESCENA ============================ -->
+  <svg id="scene" class="scene" viewBox="0 0 1220 2712" xmlns="http://www.w3.org/2000/svg" aria-label="Montaña de papel con siete casas">
+    <defs>
+      <!-- ---------- Papeles estampados ---------- -->
+      <pattern id="pt-dots-red" width="28" height="28" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="#d63b2f"/><circle cx="7" cy="7" r="4.5" fill="#fbe9dc"/><circle cx="21" cy="21" r="4.5" fill="#fbe9dc"/>
+      </pattern>
+      <pattern id="pt-dots-teal" width="22" height="22" patternUnits="userSpaceOnUse">
+        <rect width="22" height="22" fill="#2f8f8a"/><circle cx="5" cy="5" r="3" fill="#f7e7c6"/><circle cx="16" cy="16" r="3" fill="#f7e7c6"/>
+      </pattern>
+      <pattern id="pt-dots-green" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="24" height="24" fill="#3f7a4f"/><circle cx="6" cy="6" r="3" fill="#e3efd3"/><circle cx="18" cy="18" r="3" fill="#e3efd3"/>
+      </pattern>
+      <pattern id="pt-chevron" width="30" height="18" patternUnits="userSpaceOnUse">
+        <rect width="30" height="18" fill="#f1eee2"/><path d="M0 13 L7.5 5 L15 13 L22.5 5 L30 13" stroke="#4f8a5b" stroke-width="3.5" fill="none"/>
+      </pattern>
+      <pattern id="pt-stripes" width="12" height="12" patternUnits="userSpaceOnUse">
+        <rect width="12" height="12" fill="#fbf6ea"/><rect width="4.5" height="12" fill="#22201e"/>
+      </pattern>
+      <pattern id="pt-mustard" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+        <rect width="18" height="18" fill="#f3d58a"/><rect width="8" height="18" fill="#e3a92f"/>
+      </pattern>
+      <pattern id="pt-gingham" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="24" height="24" fill="#fbf6ea"/><rect width="12" height="24" fill="#6f9cc8" opacity=".5"/><rect width="24" height="12" fill="#6f9cc8" opacity=".5"/>
+      </pattern>
+      <pattern id="pt-plaid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#c8352b"/><rect y="14" width="40" height="9" fill="#8e1f1a" opacity=".55"/><rect x="14" width="9" height="40" fill="#8e1f1a" opacity=".55"/>
+        <rect y="31" width="40" height="2" fill="#f3d58a"/><rect x="31" width="2" height="40" fill="#f3d58a"/>
+      </pattern>
+      <pattern id="pt-argyle" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#f09bb0"/><path d="M20 0 L40 20 L20 40 L0 20Z" fill="#f3d58a"/><path d="M20 9 L31 20 L20 31 L9 20Z" fill="#2f8f8a"/>
+        <path d="M0 0 L40 40 M40 0 L0 40" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </pattern>
+      <pattern id="pt-holly" width="40" height="40" patternUnits="userSpaceOnUse">
+        <rect width="40" height="40" fill="#25392c"/>
+        <ellipse cx="10" cy="12" rx="7" ry="3.5" fill="#6aa36a" transform="rotate(-30 10 12)"/>
+        <ellipse cx="18" cy="10" rx="7" ry="3.5" fill="#6aa36a" transform="rotate(30 18 10)"/>
+        <circle cx="14" cy="15" r="2.6" fill="#d63b2f"/><circle cx="31" cy="32" r="2.6" fill="#d63b2f"/>
+        <ellipse cx="28" cy="29" rx="6" ry="3" fill="#6aa36a" transform="rotate(20 28 29)"/>
+      </pattern>
+      <pattern id="pt-stars" width="34" height="34" patternUnits="userSpaceOnUse">
+        <rect width="34" height="34" fill="#26324a"/>
+        <path d="M9 4 L10.6 8 L14.6 8.3 L11.5 10.8 L12.5 14.8 L9 12.5 L5.5 14.8 L6.5 10.8 L3.4 8.3 L7.4 8Z" fill="#f3d58a"/>
+        <circle cx="26" cy="24" r="2" fill="#fbf6ea"/>
+      </pattern>
+      <pattern id="pt-wood" width="60" height="20" patternUnits="userSpaceOnUse">
+        <rect width="60" height="20" fill="#8a5a3b"/>
+        <path d="M0 6 Q15 3 30 7 T60 6" stroke="#6b4429" stroke-width="2" fill="none"/>
+        <path d="M0 15 Q20 12 40 16 T60 14" stroke="#a7724e" stroke-width="2" fill="none"/>
+      </pattern>
+      <pattern id="pt-roof" width="26" height="18" patternUnits="userSpaceOnUse">
+        <rect width="26" height="18" fill="#3b3f45"/>
+        <path d="M0 18 Q6.5 8 13 18 Q19.5 8 26 18" stroke="#25282c" stroke-width="2" fill="none"/>
+      </pattern>
+      <pattern id="pt-glitter" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="#e8e3d6"/>
+        <circle cx="2" cy="2" r="1.3" fill="#fff"/><circle cx="7" cy="5" r="1.1" fill="#a39c8e"/><circle cx="4" cy="8" r="1.2" fill="#fff"/>
+      </pattern>
+
+      <!-- ---------- Filtros de papel ---------- -->
+      <!-- Borde irregular + sombra: aspecto de recorte pegado -->
+      <filter id="paper" x="-15%" y="-15%" width="130%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feDropShadow in="d" dx="3" dy="6" stdDeviation="3.5" flood-color="#3b2a14" flood-opacity=".38"/>
+      </filter>
+      <filter id="paper-gray" x="-15%" y="-15%" width="130%" height="140%">
+        <feColorMatrix type="saturate" values=".08" result="g"/>
+        <feComponentTransfer in="g" result="l"><feFuncR type="linear" slope=".8" intercept=".18"/><feFuncG type="linear" slope=".8" intercept=".17"/><feFuncB type="linear" slope=".8" intercept=".15"/></feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="t"/>
+        <feDisplacementMap in="l" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feDropShadow in="d" dx="2" dy="4" stdDeviation="3" flood-color="#3b2a14" flood-opacity=".3"/>
+      </filter>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="3" dy="6" stdDeviation="3.5" flood-color="#3b2a14" flood-opacity=".38"/>
+      </filter>
+      <!-- Textura de cera (pista de esquí a lápiz de color) -->
+      <filter id="crayon">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -.75" result="m"/>
+        <feComposite in="SourceGraphic" in2="m" operator="in"/>
+      </filter>
+      <!-- Foto de fondo en blanco y negro (si se usa) -->
+      <filter id="bw"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.15" intercept="-.06"/><feFuncG type="linear" slope="1.15" intercept="-.06"/><feFuncB type="linear" slope="1.15" intercept="-.06"/></feComponentTransfer></filter>
+      <!-- Recorte circular para fotos de caras -->
+      <clipPath id="clip-circle" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+    </defs>
+
+    <g id="sky"></g>        <!-- foto opcional + garabatos del cielo -->
+    <g id="land"></g>       <!-- capas de papel de la montaña -->
+    <g id="route"></g>      <!-- pista de esquí -->
+    <g id="decor"></g>      <!-- árboles, garabatos y esquiadores -->
+    <g id="cable"></g>      <!-- cordel del telesférico -->
+    <g id="progress"></g>   <!-- tramo recorrido -->
+    <g id="houses"></g>     <!-- las 7 casas -->
+    <g id="marker"></g>     <!-- la pareja -->
+  </svg>
+</main>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ============================ MODAL ============================ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <span class="tape tape-l"></span><span class="tape tape-r"></span>
+    <div class="stamp"><small id="modal-kicker">Parada</small><b id="modal-num">1</b></div>
+    <div class="sheet">
+      <button class="modal-x" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="modal-date" id="modal-date">8 de diciembre</p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <figure class="polaroid" id="modal-photo"><img alt="" id="modal-img"><figcaption id="modal-cap"></figcaption></figure>
+      <p class="modal-clue" id="modal-clue"></p>
+      <p class="modal-sign" id="modal-sign"></p>
+      <div class="modal-actions">
+        <button class="btn-found" id="btn-found" type="button">¡Lo encontré! ♥</button>
+        <button class="btn-close" type="button" data-close>cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =========================================================================
+   ① CONFIGURACIÓN — edita aquí
+   ========================================================================= */
+const CONFIG = {
+  MES_CUMPLE: 12,
+  DIA_CUMPLE: 14,          // día del cumpleaños (= última casa)
+  ANIO: null,              // null = año actual del dispositivo
+  PERMITIR_RELEER: true,   // ¿se pueden reabrir las casas ya visitadas?
+  FIRMA: '— con todo mi amor, tu compañera de aventura ♥',
+};
+
+/* FOTOS — para el collage realista. Se detectan solas:
+   basta con dejar las imágenes en la carpeta "fotos" junto a este archivo
+   (sirve .jpg, .jpeg, .png o .webp; sin extensión aquí se prueban todas).
+   - fondo: se verá en blanco y negro en el cielo, bajo los garabatos.
+   - ella / el: las caras (mejor cuadradas, con la cara centrada).
+   - dia1 … dia7: polaroid opcional dentro de la pista de cada día.
+   Si una foto no existe, se usa el dibujo y no pasa nada. */
+const FOTOS = {
+  fondo: 'fotos/fondo',
+  ella:  'fotos/ella',
+  el:    'fotos/el',
+};
+
+/* Las 7 pistas, en orden (la 1 se abre el 8 de diciembre, la 7 el 14).
+   "foto" (opcional) muestra una polaroid dentro de la pista; si se deja
+   vacía se busca sola fotos/dia1, fotos/dia2… "pie" es el texto bajo la foto. */
+const PISTAS = [
+  { titulo:'¡Arranca el telesférico!',
+    pista:'Nuestra aventura empieza donde el frío nunca se va. Abre la puerta que se ilumina al abrirla y busca detrás de lo que más te gusta picar por la noche.',
+    foto:'', pie:'' },
+  { titulo:'Segunda estación, aroma a mañana',
+    pista:'Cada día empieza con un ritual que huele a nosotros. Junto a lo que te despierta antes que yo, algo te está esperando.',
+    foto:'', pie:'' },
+  { titulo:'Vistas desde lo más alto',
+    pista:'Entre páginas que guardan otros mundos, hay uno que solo cuenta nuestra historia. Busca en la estantería, a la altura de tu corazón.',
+    foto:'', pie:'' },
+  { titulo:'¡Esquís puestos, empieza el descenso!',
+    pista:'Allí donde descansan tus pasos cuando por fin llegas a casa, uno de ellos esconde una sorpresa. Mira dentro, sin miedo.',
+    foto:'', pie:'' },
+  { titulo:'Curva cerrada, sigue bajando',
+    pista:'Lo que nos abriga en invierno guarda algo más que calor. Revisa los bolsillos del abrigo que más te gusta verme puesto.',
+    foto:'', pie:'' },
+  { titulo:'Último tramo antes de la cabaña',
+    pista:'Donde soñamos juntos cada noche, a tu lado y no debajo de la almohada, hay un regalo que lleva una semana aguantándose las ganas.',
+    foto:'', pie:'' },
+  { titulo:'¡Llegaste a la cabaña! Feliz cumpleaños',
+    pista:'Siete paradas, una montaña entera y por fin aquí. El último regalo no está escondido: cierra los ojos, cuenta hasta diez y ven a buscarme al salón.',
+    foto:'', pie:'' },
+];
+
+/* =========================================================================
+   ② ESCENA — posiciones en el lienzo de 1220 × 2712
+   house = base de la casa · stop = punto de la ruta donde se para la pareja
+   Paradas 1-3 en telesférico, 4-7 esquiando.
+   ========================================================================= */
+const W = 1220;
+const STATIONS = [
+  { house:{x:920, y:950 },  stop:{x:640, y:770 } },
+  { house:{x:300, y:1220},  stop:{x:560, y:1060} },
+  { house:{x:920, y:1490},  stop:{x:680, y:1340} },
+  { house:{x:300, y:1790},  stop:{x:560, y:1790} },
+  { house:{x:920, y:2060},  stop:{x:680, y:2060} },
+  { house:{x:300, y:2320},  stop:{x:560, y:2320} },
+  { house:{x:720, y:2560},  stop:{x:400, y:2630}, final:true },
+];
+const N = STATIONS.length;
+const CABLE_STATIONS = 3;
+const isCableSeg = k => k < CABLE_STATIONS - 1;
+
+const SKI_CURVES = {
+  2: [520,1440, 760,1640],
+  3: [760,1840, 460,1960],
+  4: [820,2140, 420,2200],
+  5: [700,2420, 360,2480],
+};
+
+/* Papel de cada casa: pared y banderín de fieltro */
+const HOUSE_STYLES = [
+  { wall:'url(#pt-dots-red)',  felt:'#2f5d3f' },
+  { wall:'url(#pt-gingham)',   felt:'#c8352b' },
+  { wall:'url(#pt-mustard)',   felt:'#26324a' },
+  { wall:'url(#pt-argyle)',    felt:'#2f5d3f' },
+  { wall:'url(#pt-dots-teal)', felt:'#c8352b' },
+  { wall:'url(#pt-stars)',     felt:'#b8811c' },
+  { wall:'url(#pt-plaid)',     felt:'#c8352b' },   // cabaña final
+];
+
+const INK = '#1f1d1b', PAPER = '#fbf6ea';
+const HEART = 'M0 12 C-16 0 -18 -11 -10 -16 C-5 -19 0 -15 0 -11 C0 -15 5 -19 10 -16 C18 -11 16 0 0 12Z';
+
+/* =========================================================================
+   ③ FECHAS Y ESTADO
+   Pruebas:  ?hoy=2026-12-10  simula una fecha  ·  ?reset  borra el progreso
+   ========================================================================= */
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function getNow(){
+  const real = new Date();
+  const p = params.get('hoy');
+  if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)){
+    const [y,m,d] = p.split('-').map(Number);
+    return new Date(y, m-1, d, real.getHours(), real.getMinutes(), real.getSeconds());
+  }
+  return real;
+}
+const dayKey = d => d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+const fmtDate = d => d.toLocaleDateString('es-ES', { day:'numeric', month:'long' });
+
+const NOW0 = getNow();
+const YEAR = CONFIG.ANIO || NOW0.getFullYear();
+const BIRTHDAY = new Date(YEAR, CONFIG.MES_CUMPLE-1, CONFIG.DIA_CUMPLE);
+const stationDate = i => new Date(YEAR, CONFIG.MES_CUMPLE-1, CONFIG.DIA_CUMPLE - (N-1-i));
+
+const statuses = STATIONS.map((_, i) => {
+  const a = dayKey(stationDate(i)), b = dayKey(NOW0);
+  return a < b ? 'visited' : a === b ? 'today' : 'locked';
+});
+const currentIdx = statuses.reduce((acc, s, i) => s !== 'locked' ? i : acc, -1);
+
+const KEY_STAGE = 'adv-cumple-stage', KEY_FOUND = 'adv-cumple-found';
+const store = {
+  get(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch(e){ return def; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+if (params.has('reset')){ store.del(KEY_STAGE); store.del(KEY_FOUND); }
+let found = store.get(KEY_FOUND, []);
+
+/* =========================================================================
+   ④ UTILIDADES DE DIBUJO
+   ========================================================================= */
+const svg = $('#scene');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Aleatorio con semilla: la escena es siempre la misma */
+function rng(seed){
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+
+/* Garabato de rotulador: relleno de color desplazado + contorno negro
+   (el "fuera de registro" de las ilustraciones hechas a mano) */
+function doodle(d, fill, o = {}){
+  const { dx = 7, dy = 5, sw = 5 } = o;
+  return (fill ? `<path d="${d}" fill="${fill}" transform="translate(${dx} ${dy})" opacity=".92"/>` : '') +
+    `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function starPath(r){
+  let d = '';
+  for (let k = 0; k < 10; k++){
+    const a = -Math.PI/2 + k*Math.PI/5, rr = k % 2 ? r*.45 : r;
+    d += (k ? 'L' : 'M') + (Math.cos(a)*rr).toFixed(1) + ' ' + (Math.sin(a)*rr).toFixed(1) + ' ';
+  }
+  return d + 'Z';
+}
+const CLOUD  = 'M-70 10 C-98 10 -98 -26 -66 -26 C-60 -52 -20 -56 -10 -36 C2 -62 48 -56 46 -30 C78 -36 88 6 60 10 Z';
+const SPIRAL = 'M0 0 C6 -6 12 2 6 8 C-2 16 -14 6 -10 -6 C-6 -20 14 -22 20 -8 C26 8 10 24 -8 20';
+
+function dood(type, x, y, s, color, rot = 0){
+  let g = '';
+  switch (type){
+    case 'star':   g = doodle(starPath(28), color); break;
+    case 'heart':  g = `<g transform="scale(2.2)">${doodle(HEART, color, { dx:3, dy:2, sw:2.3 })}</g>`; break;
+    case 'cloud':  g = doodle(CLOUD, color, { dx:10, dy:7 }); break;
+    case 'spiral': g = `<path d="${SPIRAL}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`; break;
+    case 'zigzag': g = `<path d="M-30 0 L-18 -12 L-6 0 L6 -12 L18 0 L30 -12" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; break;
+    case 'cross':  g = `<path d="M-10 -10 L10 10 M10 -10 L-10 10" stroke="${color}" stroke-width="5" stroke-linecap="round"/>`; break;
+    case 'flake':  g = `<path d="M0 -22 V22 M-19 -11 L19 11 M19 -11 L-19 11 M-6 -17 L0 -11 L6 -17 M-6 17 L0 11 L6 17" stroke="${color}" stroke-width="4" stroke-linecap="round" fill="none"/>`; break;
+    case 'moon':
+      g = doodle('M10 -40 C-22 -34 -34 6 -14 28 C2 44 30 40 42 24 C14 30 -8 12 -4 -12 C-2 -26 4 -34 10 -40Z', color, { dx:6, dy:4 }) +
+          `<circle cx="-4" cy="4" r="3" fill="${INK}"/><path d="M-4 18 Q4 22 10 16" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      break;
+    case 'sun': {
+      let rays = '';
+      for (let k = 0; k < 12; k++){
+        const a = k*Math.PI/6;
+        rays += `M${(Math.cos(a)*44).toFixed(1)} ${(Math.sin(a)*44).toFixed(1)} L${(Math.cos(a)*62).toFixed(1)} ${(Math.sin(a)*62).toFixed(1)} `;
+      }
+      g = `<circle r="34" fill="${color}" transform="translate(6 4)"/><circle r="34" fill="none" stroke="${INK}" stroke-width="5"/>
+           <path d="${rays}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+           <circle cx="-11" cy="-6" r="4" fill="${INK}"/><circle cx="11" cy="-6" r="4" fill="${INK}"/>
+           <path d="M-14 9 Q0 22 14 9" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+      break;
+    }
+  }
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(2)})">${g}</g>`;
+}
+
+/* Contorno de papel cortado a mano: línea con pequeñas irregularidades */
+function roughLine(fy, x0, x1, r, step = 16, amp = 2.5){
+  let d = '';
+  for (let x = x0; x <= x1 + .1; x += step){
+    const y = fy(x) + (r() - .5) * 2 * amp;
+    d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+  }
+  return d;
+}
+function roughPoly(pts, r, step = 18, amp = 2.5){
+  let d = '';
+  for (let i = 0; i < pts.length; i++){
+    const [ax, ay] = pts[i], [bx, by] = pts[(i+1) % pts.length];
+    const len = Math.hypot(bx-ax, by-ay), n = Math.max(1, Math.round(len / step));
+    for (let k = 0; k < n; k++){
+      const t = k / n, j = k === 0 ? 0 : (r() - .5) * 2 * amp;
+      d += (d ? 'L' : 'M') + (ax + (bx-ax)*t + j).toFixed(1) + ' ' + (ay + (by-ay)*t + j).toFixed(1) + ' ';
+    }
+  }
+  return d + 'Z';
+}
+/* Capa de papel con sombra dura (más ligera que un filtro en formas enormes) */
+function paperLayer(d, fill){
+  return `<path d="${d}" fill="#3b2a14" opacity=".10" transform="translate(5 12)"/>
+          <path d="${d}" fill="#3b2a14" opacity=".14" transform="translate(2 5)"/>
+          <path d="${d}" fill="${fill}"/>`;
+}
+
+/* =========================================================================
+   ⑤ CIELO Y MONTAÑA
+   ========================================================================= */
+function drawSky(){
+  let s = '';
+  if (FOTOS.fondo){
+    s += `<image href="${esc(FOTOS.fondo)}" x="0" y="0" width="1220" height="1100" preserveAspectRatio="xMidYMid slice" filter="url(#bw)" opacity=".92"/>`;
+  }
+  // Garabatos del cielo
+  s += `<g class="twinkle" style="animation-delay:-.4s">${dood('moon', 1130, 80, 1, '#f3d58a', -10)}</g>`;
+  s += dood('cloud', 1105, 330, .9, '#9ec3e6', 0);
+  s += dood('cloud', 95, 300, .8, '#9ec3e6', 0);
+  [[60,70,'#f3d58a',.7,0],[1160,200,'#f3d58a',.55,1.2],[70,560,'#f3d58a',.6,.6],[1170,560,'#f3d58a',.5,2],[40,440,'#f09bb0',.5,1.6]]
+    .forEach(([x,y,c,sc,dl]) => { s += `<g class="twinkle" style="animation-delay:${dl}s">${dood('star', x, y, sc, c, 0)}</g>`; });
+  s += dood('heart', 1180, 455, .7, '#f09bb0', 12);
+  s += dood('spiral', 150, 160, 1, '#fbf6ea', 0);
+
+  // Globo aerostático de papel (guiño a las referencias)
+  s += `<g transform="translate(120 700)"><g class="float">
+    <path d="M-14 46 L-20 62 M14 46 L20 62" stroke="${INK}" stroke-width="2.5"/>
+    <g filter="url(#shadow)">
+      <path d="M0 -70 C45 -70 60 -30 50 0 C42 22 18 36 12 46 L-12 46 C-18 36 -42 22 -50 0 C-60 -30 -45 -70 0 -70Z" fill="url(#pt-argyle)" stroke="${PAPER}" stroke-width="6" paint-order="stroke"/>
+      <rect x="-20" y="60" width="40" height="24" rx="3" fill="url(#pt-wood)" stroke="${PAPER}" stroke-width="4" paint-order="stroke"/>
+    </g>
+    <path d="M0 -70 C-18 -50 -20 20 -6 46 M0 -70 C18 -50 20 20 6 46" stroke="${INK}" stroke-width="2.5" fill="none"/>
+  </g></g>`;
+  $('#sky').innerHTML = s;
+}
+
+function drawLand(){
+  const r = rng(99);
+  // Cordillera lejana (papel azul) y nieve de las cimas
+  const back = [[0,960],[0,720],[120,640],[230,705],[380,560],[520,680],[650,590],[790,700],[920,570],[1070,690],[1220,620],[1220,960]];
+  const front = [[0,1020],[0,830],[160,720],[300,810],[470,660],[620,800],[770,700],[910,820],[1050,720],[1220,820],[1220,1020]];
+  let s = paperLayer(roughPoly(back, r), '#8fb0c6');
+  [[380,560],[650,590],[920,570],[120,640]].forEach(([x,y]) => {
+    s += `<path d="${roughPoly([[x,y-2],[x+46,y+44],[x+24,y+38],[x+8,y+54],[x-10,y+36],[x-34,y+46]], r, 10, 1.5)}" fill="${PAPER}"/>`;
+  });
+  s += paperLayer(roughPoly(front, r), 'url(#pt-gingham)');
+  [[470,660],[770,700],[160,720],[1050,720]].forEach(([x,y]) => {
+    s += `<path d="${roughPoly([[x,y-2],[x+50,y+46],[x+26,y+40],[x+8,y+56],[x-12,y+38],[x-40,y+48]], r, 10, 1.5)}" fill="${PAPER}"/>`;
+  });
+  // Ladera principal y dos capas más (papeles blancos superpuestos)
+  const layer = (fy, fill) => paperLayer(roughLine(fy, 0, W, r) + 'L1220 2712 L0 2712 Z', fill);
+  s += layer(x => 925 + 28*Math.sin(x/180) + 14*Math.sin(x/67), '#f8f3e7');
+  s += layer(x => 1600 + 34*Math.sin(x/210 + 1) + 10*Math.sin(x/70), '#fbf8f0');
+  s += layer(x => 2200 + 38*Math.sin(x/230 + 2.4) + 9*Math.sin(x/55), '#f6f0e2');
+  $('#land').innerHTML = s;
+}
+
+/* Trazado de cada tramo entre paradas k y k+1 */
+function segD(k){
+  const a = STATIONS[k].stop, b = STATIONS[k+1].stop;
+  if (isCableSeg(k)) return `M${a.x} ${a.y} L${b.x} ${b.y}`;
+  const c = SKI_CURVES[k];
+  return `M${a.x} ${a.y} C${c[0]} ${c[1]} ${c[2]} ${c[3]} ${b.x} ${b.y}`;
+}
+
+function tower(x, top, h){
+  return `<g class="tower">
+    <path d="M${x-6} ${top} L${x-26} ${top+h} M${x+6} ${top} L${x+24} ${top+h+3}"/>
+    <path d="M${x-9} ${top+h*.25} L${x+12} ${top+h*.5} L${x-16} ${top+h*.72} L${x+20} ${top+h*.95}"/>
+    <path d="M${x-32} ${top+2} L${x+30} ${top-2}" stroke-width="7"/>
+  </g>`;
+}
+
+const segPaths = [];
+function drawRoute(){
+  let ski = '';
+  for (let k = CABLE_STATIONS - 1; k < N - 1; k++) ski += segD(k) + ' ';
+  $('#route').innerHTML = `<path class="trail-crayon" d="${ski}" filter="url(#crayon)"/><path class="trail-pencil" d="${ski}"/>`;
+
+  // Cordel de panadero como cable del telesférico
+  const s = STATIONS.map(st => st.stop);
+  const end = { x: s[2].x + 90, y: s[2].y + 40 };
+  const mid = (a, b) => ({ x:(a.x+b.x)/2, y:(a.y+b.y)/2 });
+  const m1 = mid(s[0], s[1]), m2 = mid(s[1], s[2]);
+  const cd = `M1240 600 L${s[0].x} ${s[0].y} L${s[1].x} ${s[1].y} L${s[2].x} ${s[2].y} L${end.x} ${end.y}`;
+  $('#cable').innerHTML = tower(m1.x, m1.y, 200) + tower(m2.x, m2.y, 200) + tower(end.x, end.y, 140) +
+    `<path class="twine-w" d="${cd}"/><path class="twine-r" d="${cd}"/>`;
+
+  const prog = $('#progress');
+  for (let k = 0; k < N - 1; k++){
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', segD(k));
+    p.setAttribute('class', 'prog ' + (isCableSeg(k) ? 'cable-seg' : 'ski-seg'));
+    prog.appendChild(p);
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = L;
+    p.style.strokeDashoffset = L;
+    segPaths.push(p);
+  }
+}
+
+/* Abeto de papel estampado con borde blanco de recorte */
+function pine(x, y, s, fill){
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">
+    <rect x="-9" y="-30" width="18" height="32" fill="url(#pt-wood)" stroke="${PAPER}" stroke-width="5" paint-order="stroke"/>
+    <path d="M0 -205 L-38 -146 L-24 -146 L-58 -92 L-40 -92 L-80 -28 L80 -28 L40 -92 L58 -92 L24 -146 L38 -146 Z" fill="${fill}" stroke="${PAPER}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>
+  </g>`;
+}
+function inkSkier(x, y, flip, color){
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip} 1)">
+    <path d="M-20 0 L22 6" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-4 -16 Q-2 -38 10 -40 Q16 -30 10 -16Z" fill="${color}" transform="translate(4 3)"/>
+    <path d="M-4 -16 Q-2 -38 10 -40 Q16 -30 10 -16Z M0 -2 L2 -16 M8 0 L8 -16" stroke="${INK}" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="9" cy="-48" r="7" fill="none" stroke="${INK}" stroke-width="3"/>
+    <path d="M14 -30 L26 2" stroke="${INK}" stroke-width="2.5"/>
+  </g>`;
+}
+
+function drawDecor(){
+  const r = rng(1412);
+  const avoid = [];
+  STATIONS.forEach(st => {
+    avoid.push({ x:st.house.x, y:st.house.y - 100, d: st.final ? 320 : 240 });
+    avoid.push({ x:st.stop.x,  y:st.stop.y - 60,  d: 140 });
+  });
+  segPaths.forEach(p => {
+    const L = p.getTotalLength();
+    for (let l = 0; l <= L; l += 28){ const q = p.getPointAtLength(l); avoid.push({ x:q.x, y:q.y, d:80 }); }
+  });
+  const free = (x, y, pad = 0) => avoid.every(a => Math.hypot(a.x - x, a.y - y) > a.d + pad);
+
+  const trees = [], doods = [];
+  const fills = ['url(#pt-chevron)','url(#pt-dots-green)','url(#pt-holly)','#3f6b4a','#2d4f3c','url(#pt-holly)'];
+  for (let tries = 0, n = 0; tries < 900 && n < 42; tries++){
+    const x = r()*W, y = 860 + r()*1830;
+    if (!free(x, y, 40)) continue;
+    const s = .45 + (y - 860)/1830*.45 + r()*.25;
+    trees.push({ y, svg: pine(x, y, s, fills[Math.floor(r()*fills.length)]) });
+    avoid.push({ x, y:y - 80*s, d: 90*s });
+    n++;
+  }
+  trees.sort((a, b) => a.y - b.y);
+
+  const types = ['star','heart','spiral','zigzag','cross','flake','flake','heart'];
+  const colors = ['#d63b2f','#e3a92f','#2f8f8a','#f09bb0','#9ec3e6'];
+  for (let tries = 0, n = 0; tries < 600 && n < 26; tries++){
+    const x = 30 + r()*(W-60), y = 980 + r()*1700;
+    if (!free(x, y, 0)) continue;
+    const t = types[Math.floor(r()*types.length)];
+    const c = t === 'flake' ? '#9ec3e6' : colors[Math.floor(r()*colors.length)];
+    doods.push(dood(t, x, y, .45 + r()*.35, c, (r()-.5)*50));
+    avoid.push({ x, y, d: 40 });
+    n++;
+  }
+  for (let tries = 0, n = 0; tries < 400 && n < 7; tries++){
+    const x = 40 + r()*(W-80), y = 1050 + r()*1600;
+    if (!free(x, y, 10)) continue;
+    doods.push(inkSkier(x, y, r() > .5 ? 1 : -1, colors[Math.floor(r()*colors.length)]));
+    avoid.push({ x, y, d: 50 });
+    n++;
+  }
+  $('#decor').innerHTML = doods.join('') + `<g filter="url(#paper)">${trees.map(t => t.svg).join('')}</g>`;
+}
+
+/* =========================================================================
+   ⑥ CASAS
+   ========================================================================= */
+function houseSVG(i, st){
+  const f = !!st.final;
+  const sty = HOUSE_STYLES[i] || HOUSE_STYLES[0];
+  const d = stationDate(i);
+  const cut = `stroke="${PAPER}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"`;
+
+  // Extras de la cabaña final: banderitas, globos y regalos
+  let finalPaper = '', finalLoose = '';
+  if (f){
+    const flagFills = ['url(#pt-dots-red)','url(#pt-mustard)','url(#pt-gingham)','url(#pt-argyle)','url(#pt-dots-teal)'];
+    let flags = '', n = 0;
+    [[-138,-140,0,-262],[0,-262,138,-140]].forEach(([x1,y1,x2,y2]) => {
+      for (let t = 1; t < 6; t++){
+        const x = x1 + (x2-x1)*t/6, y = y1 + (y2-y1)*t/6 + 6;
+        flags += `<path d="M${x-13} ${y} L${x+13} ${y} L${x} ${y+28} Z" fill="${flagFills[n % 5]}" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/>`;
+        n++;
+      }
+    });
+    finalPaper = flags + `
+      <g transform="translate(-178 -6)">
+        <rect x="-26" y="-48" width="52" height="48" fill="url(#pt-stars)" ${cut}/>
+        <rect x="34" y="-30" width="38" height="30" fill="url(#pt-dots-red)" ${cut}/>
+      </g>`;
+    finalLoose = `
+      <path d="M-206 -54 V-6 M-232 -28 H-180 M-125 -36 V-6" stroke="${INK}" stroke-width="4"/>
+      <path d="M-206 -54 C-222 -70 -234 -56 -206 -54 C-180 -70 -170 -56 -206 -54" fill="none" stroke="${INK}" stroke-width="4"/>
+      <g transform="translate(190 -160)"><g class="balloons">
+        <path d="M0 150 Q-12 60 -16 -20 M0 150 Q14 50 24 -40" stroke="${INK}" stroke-width="2.5" fill="none"/>
+        <g filter="url(#shadow)">
+          <ellipse cx="-16" cy="-52" rx="28" ry="34" fill="url(#pt-dots-red)" stroke="${PAPER}" stroke-width="5" paint-order="stroke"/>
+          <ellipse cx="24" cy="-76" rx="28" ry="34" fill="url(#pt-argyle)" stroke="${PAPER}" stroke-width="5" paint-order="stroke"/>
+        </g>
+      </g></g>`;
+  }
+
+  const pen = f ? 0.8 : 1;   // banderín más pequeño en la cabaña final
+  return `
+  <g class="house${f ? ' final' : ''}" data-i="${i}" transform="translate(${st.house.x} ${st.house.y}) scale(${f ? 1.3 : 1})" role="button" tabindex="0">
+    <g class="bob">
+      <g class="h-paper" filter="url(#paper)">
+        <rect x="46" y="-252" width="32" height="74" fill="#a4483a" ${cut}/>
+        <rect x="-112" y="-152" width="224" height="152" fill="${sty.wall}" ${cut}/>
+        <polygon points="-140,-140 0,-264 140,-140" fill="url(#pt-roof)" ${cut}/>
+        <path d="M-148 -134 L0 -274 L148 -134 Q140 -120 128 -129 L104 -150 Q96 -138 88 -158 L0 -246 L-92 -162 Q-100 -142 -110 -152 L-128 -129 Q-140 -120 -148 -134Z" fill="#fffdf7"/>
+        ${f ? `<g transform="translate(0 -192) scale(1.6)"><path d="${HEART}" fill="#d63b2f" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/></g>`
+            : `<circle cx="0" cy="-188" r="20" fill="#f6d36b" stroke="${PAPER}" stroke-width="6" paint-order="stroke"/>`}
+        <rect x="-90" y="-124" width="52" height="52" fill="#f6d36b" stroke="${PAPER}" stroke-width="7" paint-order="stroke"/>
+        <rect x="38" y="-124" width="52" height="52" fill="#f6d36b" stroke="${PAPER}" stroke-width="7" paint-order="stroke"/>
+        <path d="M-26 0 V-60 Q0 -90 26 -60 V0Z" fill="url(#pt-wood)" stroke="${PAPER}" stroke-width="6" paint-order="stroke"/>
+        <path d="M-160 8 Q-110 -12 -50 2 Q10 -14 70 -2 Q125 -14 165 8 Q100 20 0 18 Q-100 22 -160 8Z" fill="#fffdf7"/>
+        ${finalPaper}
+      </g>
+      <g class="h-ink">
+        <path d="M-137 -137 L2 -261 L142 -136" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(-3 3)"/>
+        <rect x="-109" y="-149" width="222" height="149" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(-4 3)"/>
+        <path d="M-64 -124 V-72 M-90 -98 H-38 M64 -124 V-72 M38 -98 H90" stroke="${INK}" stroke-width="4" stroke-linecap="round" transform="translate(-2 2)"/>
+        <rect x="-92" y="-126" width="54" height="54" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(3 -2)"/>
+        <rect x="36" y="-126" width="54" height="54" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(3 -2)"/>
+        <circle cx="0" cy="-54" r="12" fill="none" stroke="#3d7a52" stroke-width="6"/>
+        <path d="M-6 -42 L0 -46 L6 -42" stroke="#d63b2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="15" cy="-26" r="3.5" fill="${INK}"/>
+        ${finalLoose}
+      </g>
+      <g transform="translate(62 -262)" class="smoke">
+        <path d="M0 0 C-12 -10 12 -20 0 -30 C-12 -40 12 -50 0 -60"/>
+        <path d="M0 0 C-12 -10 12 -20 0 -30 C-12 -40 12 -50 0 -60"/>
+        <path d="M0 0 C-12 -10 12 -20 0 -30 C-12 -40 12 -50 0 -60"/>
+      </g>
+
+      <!-- Banderín de fieltro con la fecha -->
+      <g transform="translate(0 20) scale(${pen})">
+        <path d="M-120 0 Q0 24 120 0" fill="none" stroke="${PAPER}" stroke-width="4"/>
+        <path d="M-120 0 Q0 24 120 0" fill="none" stroke="#c8352b" stroke-width="4" stroke-dasharray="5 5"/>
+        <g transform="translate(0 11)"><g class="pen-swing">
+          <path d="M-56 0 L56 0 L56 64 L0 92 L-56 64Z" fill="${sty.felt}" filter="url(#shadow)"/>
+          <text class="pen-small" x="0" y="20">${f ? '¡TU DÍA!' : 'DÍA ' + (i+1)}</text>
+          <text class="pen-num" x="0" y="62" fill="url(#pt-glitter)">${d.getDate()}</text>
+          <text class="pen-small" x="0" y="80">DIC</text>
+        </g></g>
+      </g>
+
+      <!-- Bloqueada: tira de cinta con nota -->
+      <g transform="translate(0 -96) rotate(-12)"><g class="lock-tape">
+        <path d="M-160 -26 L-150 -19 L-160 -11 L-151 -3 L-160 5 L-150 13 L-160 26 L160 26 L150 18 L160 10 L151 2 L160 -6 L150 -14 L160 -26Z" fill="${'#efe3c1'}" opacity=".95"/>
+        <text x="0" y="12" text-anchor="middle" style="font:700 34px 'Caveat',cursive" fill="${INK}">🔒 se abre el ${d.getDate()}</text>
+      </g></g>
+
+      <!-- Visitada: pegatina de corazón -->
+      <g transform="translate(122 -168)"><g class="sticker">
+        <g transform="scale(2.4)"><path class="heart-fill" d="${HEART}" stroke="${PAPER}" stroke-width="2.6" paint-order="stroke" filter="url(#shadow)"/></g>
+      </g></g>
+
+      <!-- Hoy: círculo de rotulador + "¡hoy!" -->
+      <g class="today-mark">
+        <path class="ring" pathLength="1" d="M-150 -262 C-60 -340 150 -330 196 -200 C238 -84 172 84 6 100 C-156 112 -236 -12 -204 -150 C-190 -212 -130 -270 -44 -292"/>
+        <g transform="translate(150 -320) rotate(10)"><g class="hoy-pop"><g class="hoy-bob">
+          <text class="hoy-text" x="0" y="0" text-anchor="middle">¡hoy!</text>
+          <path d="M-30 14 C-40 30 -52 38 -70 42 M-70 42 L-54 30 M-70 42 L-52 50" stroke="#d63b2f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g></g></g>
+      </g>
+    </g>
+    <rect x="-180" y="-350" width="360" height="470" fill="transparent"/>
+  </g>`;
+}
+
+function drawHouses(){
+  $('#houses').innerHTML = STATIONS.map((st, i) => houseSVG(i, st)).join('');
+  houseEls().forEach((el, i) => {
+    el.classList.add(statuses[i]);
+    if (found.includes(i)) el.classList.add('found');
+    const when = fmtDate(stationDate(i));
+    el.setAttribute('aria-label', statuses[i] === 'locked'
+      ? `Casa ${i+1}, bloqueada hasta el ${when}` : `Casa ${i+1}, ${when}: abrir pista`);
+    el.addEventListener('click', () => onHouse(i, el));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); onHouse(i, el); }
+    });
+  });
+}
+const houseEls = () => [...document.querySelectorAll('.house')];
+
+function onHouse(i, el){
+  if (statuses[i] === 'locked'){
+    el.classList.remove('shake');
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('shake')));
+    setTimeout(() => el.classList.remove('shake'), 650);
+    toast(`Esta casa se abre el ${fmtDate(stationDate(i))}. ¡Paciencia, amor! ❄`);
+    return;
+  }
+  if (statuses[i] === 'visited' && !CONFIG.PERMITIR_RELEER){
+    toast('Esta parada ya la visitaste ♥');
+    return;
+  }
+  openModal(i);
+}
+
+/* =========================================================================
+   ⑦ LA PAREJA — muñecos de papel (telesférico o esquí)
+   ========================================================================= */
+function faceSVG(who, x, y, r){
+  const url = FOTOS[who];
+  if (url){
+    return `<g transform="translate(${x} ${y})">
+      <circle r="${r+4}" fill="${PAPER}"/>
+      <image href="${esc(url)}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-circle)"/>
+    </g>`;
+  }
+  const ella = who === 'ella';
+  return `<g transform="translate(${x} ${y})">
+    ${ella ? `<path d="M${-r-5} ${r*.3} Q${-r-7} ${-r-7} 0 ${-r-5} Q${r+7} ${-r-7} ${r+5} ${r*.3} Q${r+2} ${r+10} ${r*.6} ${r} L${-r*.6} ${r} Q${-r-2} ${r+10} ${-r-5} ${r*.3}Z" fill="#7a4a2e"/>` : ''}
+    <circle r="${r}" fill="#f3cfb3" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/>
+    ${ella ? `<path d="M${-r} ${-r*.1} Q${-r*.6} ${-r*.95} ${r*.2} ${-r*.95} Q${r*.9} ${-r*.8} ${r} ${-r*.1} Q${r*.2} ${-r*.6} ${-r} ${-r*.1}Z" fill="#7a4a2e"/>`
+           : `<path d="M${-r} ${-r*.15} Q${-r} ${-r-2} 0 ${-r-2} Q${r} ${-r-2} ${r} ${-r*.15} Q${r*.3} ${-r*.65} ${-r} ${-r*.15}Z" fill="#3b2a22"/>`}
+    <circle cx="${-r*.36}" cy="${r*.02}" r="${r*.1}" fill="${INK}"/><circle cx="${r*.36}" cy="${r*.02}" r="${r*.1}" fill="${INK}"/>
+    <circle cx="${-r*.58}" cy="${r*.35}" r="${r*.17}" fill="#f09bb0" opacity=".75"/><circle cx="${r*.58}" cy="${r*.35}" r="${r*.17}" fill="#f09bb0" opacity=".75"/>
+    <path d="M${-r*.3} ${r*.32} Q0 ${r*.65} ${r*.3} ${r*.32}" stroke="${INK}" stroke-width="${Math.max(1.8, r*.09).toFixed(1)}" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+
+function dollSVG(cx, who){
+  const ella = who === 'ella';
+  const coat = ella ? 'url(#pt-dots-red)' : 'url(#pt-stars)';
+  const legs = ella ? 'url(#pt-holly)' : 'url(#pt-chevron)';
+  const cut4 = `stroke="${PAPER}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"`;
+  const hat = ella
+    ? `<path d="M-25 -136 Q-20 -164 6 -180 Q2 -160 25 -136Z" fill="url(#pt-argyle)" ${cut4}/><circle cx="6" cy="-182" r="8" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`
+    : `<path d="M-25 -134 Q-25 -168 0 -168 Q25 -168 25 -134Z" fill="#2f5d3f" ${cut4}/><rect x="-26" y="-140" width="52" height="10" rx="3" fill="#3f7a4f"/><circle cx="0" cy="-170" r="9" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`;
+  return `<g transform="translate(${cx} 0)">
+    <path d="M-54 2 L56 2 Q70 2 72 -12 L64 -14 Q62 -6 54 -6 L-54 -6Z" fill="url(#pt-wood)" ${cut4}/>
+    <path d="M-18 -6 L-14 -54 L2 -54 L-2 -6Z M4 -6 L6 -54 L22 -54 L20 -6Z" fill="${legs}" ${cut4}/>
+    <path d="M-22 -4 L-22 -18 L2 -18 L4 -4Z M2 -4 L2 -18 L24 -18 L28 -4Z" fill="#5a3a26"/>
+    <path class="scarf" d="M-8 -106 Q-30 -102 -48 -90 L-44 -82 Q-28 -94 -6 -98Z" fill="url(#pt-mustard)"/>
+    <path d="M-26 -50 Q-30 -102 0 -110 Q30 -102 26 -50 Z" fill="${coat}" ${cut4}/>
+    <path d="M-20 -100 L-46 -70 L-37 -63 L-14 -88Z M20 -100 L46 -70 L37 -63 L14 -88Z" fill="url(#pt-stripes)" ${cut4}/>
+    <circle cx="-44" cy="-64" r="9" fill="url(#pt-dots-red)" ${cut4}/><circle cx="44" cy="-64" r="9" fill="url(#pt-dots-red)" ${cut4}/>
+    <path d="M-44 -64 L-58 2 M44 -64 L60 2" stroke="${INK}" stroke-width="3"/>
+    <path d="M-17 -110 Q0 -101 17 -110 L17 -101 Q0 -92 -17 -101Z" fill="url(#pt-mustard)"/>
+    ${faceSVG(who, 0, -128, 23)}
+    ${hat}
+  </g>`;
+}
+
+function drawCouple(){
+  const cut = `stroke="${PAPER}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`;
+  $('#marker').innerHTML = `
+  <g id="couple">
+    <g id="m-gondola"><g class="gondola-sway">
+      <path d="M0 26 L-52 46 M0 26 L52 46" stroke="${INK}" stroke-width="3"/>
+      <rect x="-8" y="-24" width="16" height="52" rx="3" fill="url(#pt-wood)" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/>
+      <path d="M-9 2 H9" stroke="#8d9399" stroke-width="3"/>
+      <g filter="url(#shadow)">
+        <rect x="-76" y="44" width="152" height="112" rx="18" fill="#d63b2f" ${cut}/>
+        <rect x="-76" y="44" width="152" height="18" rx="9" fill="url(#pt-mustard)"/>
+        <rect x="-62" y="70" width="124" height="58" rx="8" fill="#fdf1cf"/>
+        ${faceSVG('ella', -26, 100, 18)}
+        ${faceSVG('el', 26, 100, 18)}
+        <rect x="-62" y="120" width="124" height="8" fill="#d63b2f"/>
+      </g>
+      <rect x="-60" y="68" width="124" height="58" rx="8" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(-3 3)"/>
+      <path d="M-70 142 Q0 150 72 140" stroke="${INK}" stroke-width="3" fill="none"/>
+      <g transform="translate(0 76) scale(.6)"><path d="${HEART}" fill="#d63b2f" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/></g>
+    </g></g>
+    <g id="m-ski"><g id="m-ski-pose">
+      <g transform="scale(1.15)" filter="url(#shadow)">
+        ${dollSVG(-36, 'ella')}
+        ${dollSVG(38, 'el')}
+      </g>
+      <g transform="translate(0 -236)"><g class="float-heart"><g transform="scale(1.4)">${doodle(HEART, '#f09bb0', { dx:3, dy:2, sw:2.5 })}</g></g></g>
+    </g></g>
+  </g>`;
+}
+
+function setMarker(x, y, mode, angle = 0, dir = 1){
+  $('#couple').setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  $('#m-gondola').style.display = mode === 'gondola' ? '' : 'none';
+  $('#m-ski').style.display     = mode === 'ski'     ? '' : 'none';
+  if (mode === 'ski'){
+    const clamp = v => Math.max(-30, Math.min(30, v));
+    const pose = dir >= 0 ? `rotate(${clamp(angle)})` : `scale(-1 1) rotate(${clamp(180 - angle)})`;
+    $('#m-ski-pose').setAttribute('transform', pose);
+  }
+}
+function restAt(i){
+  const st = STATIONS[Math.max(i, 0)];
+  const mode = Math.max(i, 0) < CABLE_STATIONS ? 'gondola' : 'ski';
+  setMarker(st.stop.x, st.stop.y, mode, 0, Math.sign(st.house.x - st.stop.x) || 1);
+}
+function showDoneSegments(upTo){
+  segPaths.forEach((p, k) => { if (k < upTo) p.style.strokeDashoffset = 0; });
+}
+
+/* Cámara que sigue a la pareja durante el viaje */
+let userTookOver = false;
+['wheel','touchstart','keydown'].forEach(ev => addEventListener(ev, () => { userTookOver = true; }, { passive:true }));
+function svgToPage(x, y){
+  const r = svg.getBoundingClientRect(), s = r.width / W;
+  return { x: r.left + x*s, y: window.scrollY + r.top + y*s, clientY: r.top + y*s };
+}
+function follow(y, k = .08){
+  if (userTookOver) return;
+  const target = svgToPage(0, y).y - innerHeight * .45;
+  window.scrollTo(0, scrollY + (target - scrollY) * k);
+}
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+
+function travelSegment(k){
+  return new Promise(resolve => {
+    const p = segPaths[k], L = p.getTotalLength();
+    const mode = isCableSeg(k) ? 'gondola' : 'ski';
+    const dur = isCableSeg(k) ? 2400 : 2800;
+    const t0 = performance.now();
+    function frame(now){
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      const pt = p.getPointAtLength(L * e);
+      const ah = p.getPointAtLength(Math.min(L, L * e + 3));
+      const ab = p.getPointAtLength(Math.max(0, L * e - 3));
+      const dx = ah.x - ab.x, dy = ah.y - ab.y;
+      setMarker(pt.x, pt.y, mode, Math.atan2(dy, dx) * 180 / Math.PI, dx >= 0 ? 1 : -1);
+      p.style.strokeDashoffset = L * (1 - e);
+      follow(pt.y);
+      if (t < 1) requestAnimationFrame(frame); else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+async function travel(from, to){
+  for (let k = from; k < to; k++) await travelSegment(k);
+}
+
+/* =========================================================================
+   ⑧ MODAL
+   ========================================================================= */
+const modal = $('#modal'), card = $('#modal-card'), btnFound = $('#btn-found');
+let openIdx = -1, lastFocus = null;
+
+function openModal(i){
+  openIdx = i;
+  const st = STATIONS[i], p = PISTAS[i] || { titulo:'Sorpresa', pista:'…' };
+  card.classList.toggle('final', !!st.final);
+  $('#modal-kicker').textContent = st.final ? 'Gran final' : 'Parada';
+  $('#modal-num').textContent = st.final ? '♥' : String(i + 1);
+  $('#modal-date').textContent = fmtDate(stationDate(i));
+  $('#modal-title').textContent = p.titulo;
+  $('#modal-sign').textContent = CONFIG.FIRMA;
+
+  const fig = $('#modal-photo');
+  if (p.foto){ $('#modal-img').src = p.foto; $('#modal-cap').textContent = p.pie || ''; fig.classList.add('show'); }
+  else fig.classList.remove('show');
+
+  // Pista que aparece palabra a palabra, como escrita a mano
+  const clue = $('#modal-clue');
+  clue.textContent = '';
+  p.pista.split(/\s+/).forEach((w, j) => {
+    const s = document.createElement('span');
+    s.textContent = w;
+    s.style.setProperty('--d', j);
+    clue.appendChild(s);
+    clue.appendChild(document.createTextNode(' '));
+  });
+
+  updateFoundBtn();
+  lastFocus = document.activeElement;
+  modal.setAttribute('aria-hidden', 'false');
+  modal.classList.add('open');
+  $('.sheet').scrollTop = 0;
+  setTimeout(() => btnFound.focus({ preventScroll:true }), 400);
+
+  if (st.final){
+    setTimeout(() => {
+      const r = card.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + 40, 36, ['♥','✦','●','♥','■']);
+    }, 500);
+  }
+}
+function closeModal(){
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+  openIdx = -1;
+}
+function updateFoundBtn(){
+  const done = found.includes(openIdx);
+  btnFound.classList.toggle('done', done);
+  btnFound.textContent = done ? 'encontrado ♥' : (STATIONS[openIdx]?.final ? '¡voy a buscarte! ♥' : '¡lo encontré! ♥');
+}
+btnFound.addEventListener('click', e => {
+  if (openIdx < 0) return;
+  if (!found.includes(openIdx)){
+    found.push(openIdx);
+    store.set(KEY_FOUND, found);
+    houseEls()[openIdx].classList.add('found');
+  }
+  updateFoundBtn();
+  const r = btnFound.getBoundingClientRect();
+  burst(e.clientX || r.left + r.width/2, e.clientY || r.top, 22);
+  setTimeout(closeModal, 750);
+});
+modal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModal));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* Explosión de confeti de papel y corazones */
+function burst(x, y, n = 16, chars = ['♥','●','■','♥']){
+  if (reducedMotion) return;
+  const colors = ['#d63b2f','#f09bb0','#e3a92f','#2f8f8a','#fbf6ea','#26324a'];
+  for (let i = 0; i < n; i++){
+    const s = document.createElement('span');
+    s.className = 'particle';
+    s.textContent = chars[i % chars.length];
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.color = colors[i % colors.length];
+    s.style.fontSize = (10 + Math.random()*18) + 'px';
+    s.style.textShadow = '1px 2px 2px rgba(40,25,8,.3)';
+    document.body.appendChild(s);
+    const a = Math.random()*Math.PI*2, d = 60 + Math.random()*140;
+    s.animate([
+      { transform:'translate(-50%,-50%) scale(.3)', opacity:1 },
+      { transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d - 50}px)) scale(1) rotate(${(Math.random()-.5)*200}deg)`, opacity:0 }
+    ], { duration: 1000 + Math.random()*700, easing:'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+/* =========================================================================
+   ⑨ CONTADOR Y PROGRESO
+   ========================================================================= */
+const pad = n => String(n).padStart(2, '0');
+function setNum(id, val){
+  const el = document.getElementById(id);
+  if (el && el.textContent !== val){
+    el.textContent = val;
+    if (id === 'cd-s') return;   // los segundos sin animación (evita parpadeo del texto con purpurina)
+    el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+  }
+}
+function updateCountdown(){
+  const now = getNow();
+  const diff = BIRTHDAY - now;
+  const cd = $('#countdown');
+  if (diff <= 0){
+    const msg = dayKey(now) === dayKey(BIRTHDAY) ? '¡Hoy es tu cumpleaños! ♥' : '¡Feliz cumpleaños, amor! ♥';
+    if (!cd.dataset.done){ cd.innerHTML = `<div class="cd-message">${msg}</div>`; cd.dataset.done = '1'; }
+    return;
+  }
+  const s = Math.floor(diff / 1000);
+  setNum('cd-d', String(Math.floor(s / 86400)));
+  setNum('cd-h', pad(Math.floor(s % 86400 / 3600)));
+  setNum('cd-m', pad(Math.floor(s % 3600 / 60)));
+  setNum('cd-s', pad(s % 60));
+}
+function updatePill(){
+  const pill = $('#pill');
+  const first = fmtDate(stationDate(0));
+  if (currentIdx < 0) pill.textContent = `❄ la aventura empieza el ${first}`;
+  else if (statuses[N-1] === 'today') pill.textContent = '¡hoy llegas a la cabaña! baja ↓';
+  else if (statuses[N-1] === 'visited') pill.textContent = 'aventura completada ♥';
+  else pill.textContent = `parada ${currentIdx + 1} de ${N} · ¡abre la casa de hoy! ↓`;
+
+  pill.addEventListener('click', () => {
+    userTookOver = true;
+    const i = Math.max(currentIdx, 0);
+    const p = svgToPage(STATIONS[i].house.x, STATIONS[i].house.y - 130);
+    window.scrollTo({ top: p.y - innerHeight/2, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+}
+
+/* =========================================================================
+   ⑩ CONFETI DE PAPEL (copos de nieve "de taladradora")
+   ========================================================================= */
+function startSnow(){
+  const cv = $('#snow'), ctx = cv.getContext('2d');
+  const tints = ['#d63b2f','#e3a92f','#2f8f8a','#f09bb0'];
+  let flakes = [];
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = reducedMotion ? 18 : Math.min(110, Math.round(innerWidth * innerHeight / 8500));
+    flakes = Array.from({ length:n }, () => newFlake(true));
+  }
+  function newFlake(anywhere){
+    const r = 1.6 + Math.random()*3.2;
+    return { x: Math.random()*innerWidth, y: anywhere ? Math.random()*innerHeight : -10,
+             r, vy: .35 + r*.22, ph: Math.random()*Math.PI*2,
+             c: Math.random() < .14 ? tints[Math.floor(Math.random()*tints.length)] : '#fffdf6' };
+  }
+  function loop(t){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const wind = Math.sin(t * .00015) * .35;
+    for (const f of flakes){
+      f.y += f.vy;
+      f.x += Math.sin(t * .001 + f.ph) * .4 + wind;
+      if (f.y > innerHeight + 10) Object.assign(f, newFlake(false));
+      if (f.x < -10) f.x = innerWidth + 10; else if (f.x > innerWidth + 10) f.x = -10;
+      ctx.beginPath(); ctx.arc(f.x + .8, f.y + 1.4, f.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(60,40,15,.22)'; ctx.fill();         // sombrita del papel
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = f.c; ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(loop);
+}
+
+/* =========================================================================
+   ⑪ ARRANQUE
+   ========================================================================= */
+function init(){
+  drawSky();
+  drawLand();
+  drawRoute();
+  drawDecor();
+  drawHouses();
+  drawCouple();
+  updatePill();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  startSnow();
+
+  // Si cambia el día con la página abierta, recarga para desbloquear
+  const startKey = dayKey(getNow());
+  setInterval(() => { if (dayKey(getNow()) !== startKey) location.reload(); }, 60000);
+
+  // ¿Desde qué etapa venimos? (para animar el viaje)
+  let prev = store.get(KEY_STAGE, null);
+  if (typeof prev !== 'number' || prev > currentIdx) prev = currentIdx;
+  const fromIdx = Math.max(prev, 0);
+  const toIdx = Math.max(currentIdx, 0);
+
+  restAt(fromIdx);
+  showDoneSegments(fromIdx);
+
+  const todayEl = currentIdx >= 0 && statuses[currentIdx] === 'today' ? houseEls()[currentIdx] : null;
+  const isNewStage = prev < currentIdx;
+
+  const arrive = () => {
+    restAt(toIdx);
+    store.set(KEY_STAGE, currentIdx);
+    if (todayEl && isNewStage){
+      todayEl.classList.add('just-unlocked');
+      const p = svgToPage(STATIONS[currentIdx].house.x, STATIONS[currentIdx].house.y - 150);
+      setTimeout(() => burst(p.x, p.clientY, 18), 500);
+      setTimeout(() => todayEl.classList.remove('just-unlocked'), 1700);
+    }
+  };
+
+  if (toIdx > fromIdx && !reducedMotion){
+    setTimeout(() => {
+      const p = svgToPage(0, STATIONS[fromIdx].stop.y);
+      if (fromIdx > 0) window.scrollTo({ top: p.y - innerHeight * .45, behavior:'smooth' });
+      setTimeout(() => travel(fromIdx, toIdx).then(arrive), fromIdx > 0 ? 1100 : 1500);
+    }, 600);
+  } else {
+    showDoneSegments(toIdx);
+    arrive();
+    if (currentIdx > 0){
+      setTimeout(() => {
+        if (userTookOver) return;
+        const p = svgToPage(0, STATIONS[currentIdx].house.y - 130);
+        window.scrollTo({ top: p.y - innerHeight/2, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }, 1300);
+    }
+  }
+}
+
+/* Busca cada foto probando extensiones; si no existe, queda vacía (se usa el dibujo) */
+function findImage(base){
+  if (!base) return Promise.resolve('');
+  const cands = /\.(jpe?g|png|webp|gif|avif)$/i.test(base) ? [base]
+    : ['jpg','jpeg','png','webp','JPG','JPEG','PNG'].map(e => `${base}.${e}`);
+  return cands.reduce((p, url) => p.then(ok => ok || new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(url);
+    im.onerror = () => res('');
+    im.src = url;
+  })), Promise.resolve(''));
+}
+function loadPhotos(){
+  const found = new Map();   // objeto → propiedad ya resuelta
+  const job = (obj, key, base) => findImage(base).then(u => { found.set(obj, (found.get(obj) || []).concat(key)); obj[key] = u; });
+  const jobs = Object.keys(FOTOS).map(k => job(FOTOS, k, FOTOS[k]));
+  PISTAS.forEach((p, i) => jobs.push(job(p, 'foto', p.foto || `fotos/dia${i+1}`)));
+  // Nunca esperar más de 2,5 s: lo que no haya llegado se queda con el dibujo
+  return Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 2500))]).then(() => {
+    Object.keys(FOTOS).forEach(k => { if (!(found.get(FOTOS) || []).includes(k)) FOTOS[k] = ''; });
+    PISTAS.forEach(p => { if (!(found.get(p) || []).includes('foto')) p.foto = ''; });
+  });
+}
+
+loadPhotos().then(init);
+})();
+</script>
+</body>
+</html>
