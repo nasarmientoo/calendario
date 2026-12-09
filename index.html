@@ -203,6 +203,7 @@ body{
 .house.locked .h-ink{opacity:.45}
 .lock-tape{display:none;transform-box:fill-box;transform-origin:center}
 .house.locked .lock-tape{display:block}
+.house.pausa.visited .works{display:none}
 .house.just-unlocked .lock-tape{display:block;animation:peel 1.2s .3s both}
 @keyframes peel{
   0%{transform:none;opacity:1}
@@ -324,7 +325,7 @@ body{
   transform:rotate(2.5deg);box-shadow:2px 6px 14px rgba(0,0,0,.25);width:82%;
 }
 .polaroid.show{display:block}
-.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 35%;filter:saturate(.85) contrast(1.05)}
 .polaroid figcaption{font:700 20px 'Caveat',cursive;text-align:center;margin-top:6px}
 .modal-clue{font:500 25px/32px 'Caveat',cursive;color:var(--pen)}
 .modal-clue span{display:inline-block}
@@ -370,7 +371,7 @@ body{
 
   <!-- ============================ HEADER ============================ -->
   <header class="hero">
-    <p class="eyebrow"><span>Adviento · 7 paradas</span></p>
+    <p class="eyebrow"><span>Adviento · 6 paradas</span></p>
 
     <h1 class="title" aria-label="Cuenta atrás para tu cumpleaños">
       <span class="w w1"><span>Cuenta</span></span>
@@ -396,7 +397,7 @@ body{
   </header>
 
   <!-- ============================ ESCENA ============================ -->
-  <svg id="scene" class="scene" viewBox="0 0 1220 2712" xmlns="http://www.w3.org/2000/svg" aria-label="Montaña de papel con siete casas">
+  <svg id="scene" class="scene" viewBox="0 0 1220 2712" xmlns="http://www.w3.org/2000/svg" aria-label="Montaña de papel con seis casas">
     <defs>
       <!-- ---------- Papeles estampados ---------- -->
       <pattern id="pt-dots-red" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -481,6 +482,16 @@ body{
       <filter id="bw"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.15" intercept="-.06"/><feFuncG type="linear" slope="1.15" intercept="-.06"/><feFuncB type="linear" slope="1.15" intercept="-.06"/></feComponentTransfer></filter>
       <!-- Recorte circular para fotos de caras -->
       <clipPath id="clip-circle" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+      <!-- Rayas rojas y blancas de la valla de obras -->
+      <pattern id="works-stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="28" height="28" fill="#fffdf7"/><rect width="14" height="28" fill="#d63b2f"/>
+      </pattern>
+      <!-- Borde blanco de tijera alrededor de las caras recortadas -->
+      <filter id="cutout" x="-10%" y="-10%" width="120%" height="120%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="d"/>
+        <feFlood flood-color="#fffdf7"/><feComposite in2="d" operator="in" result="border"/>
+        <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
     </defs>
 
     <g id="sky"></g>        <!-- foto opcional + garabatos del cielo -->
@@ -489,7 +500,7 @@ body{
     <g id="decor"></g>      <!-- árboles, garabatos y esquiadores -->
     <g id="cable"></g>      <!-- cordel del telesférico -->
     <g id="progress"></g>   <!-- tramo recorrido -->
-    <g id="houses"></g>     <!-- las 7 casas -->
+    <g id="houses"></g>     <!-- las 6 casas -->
     <g id="marker"></g>     <!-- la pareja -->
   </svg>
 </main>
@@ -544,41 +555,41 @@ const CONFIG = {
    Si una foto no existe, se usa el dibujo y no pasa nada. */
 const FOTOS = {
   fondo: 'fotos/fondo',
-  ella:  'fotos/ella',
-  el:    'fotos/el',
+  ella:  'fotos/web/ella.png',
+  el:    'fotos/web/el.png',
 };
 
-/* Las 7 pistas, en orden (la 1 se abre el 8 de diciembre, la 7 el 14).
+/* Las 6 pistas, en orden (la 1 se abre el 9 de diciembre, la 6 el 14).
    "foto" (opcional) muestra una polaroid dentro de la pista; si se deja
-   vacía se busca sola fotos/dia1, fotos/dia2… "pie" es el texto bajo la foto. */
+   vacía se usa fotos/web/dia1.jpg, fotos/web/dia2.jpg… "pie" es el texto bajo la foto.
+   "pausa:true" = ese día no hay regalo: la casa sale "en obras" y la pareja
+   se queda esperando en la parada anterior hasta que la pista se reabra. */
+const FOTO_OBRAS = 'fotos/web/construccion.jpg';
 const PISTAS = [
-  { titulo:'¡Arranca el telesférico!',
-    pista:'Nuestra aventura empieza donde el frío nunca se va. Abre la puerta que se ilumina al abrirla y busca detrás de lo que más te gusta picar por la noche.',
+  { titulo:'¡Arranca el telesférico! Primera parada: portería',
+    pista:'Holaaa amorcito: hoy te toca hacer ejercicio. Baja a portería y sube tú solito lo que te espera. Lo habría escondido en casa, pero no cabía en ningún sitio (igual que lo que te amo). Qué pena no poder ayudarte a cargarlo… aunque prometo compensarte con besos cuando vuelva.',
     foto:'', pie:'' },
-  { titulo:'Segunda estación, aroma a mañana',
-    pista:'Cada día empieza con un ritual que huele a nosotros. Junto a lo que te despierta antes que yo, algo te está esperando.',
-    foto:'', pie:'' },
-  { titulo:'Vistas desde lo más alto',
-    pista:'Entre páginas que guardan otros mundos, hay uno que solo cuenta nuestra historia. Busca en la estantería, a la altura de tu corazón.',
-    foto:'', pie:'' },
-  { titulo:'¡Esquís puestos, empieza el descenso!',
+  { titulo:'Pista en construcción 🚧',
+    pista:'Hoy no hay regalo, amor: no estoy en casa y la pista se ha quedado en obras hasta que yo vuelva. Espérame en la cabina, que mañana seguimos subiendo juntos.',
+    foto:FOTO_OBRAS, pie:'mañana se reabre la pista ♥', pausa:true },
+  { titulo:'¡Pista reabierta! Vistas desde lo más alto',
     pista:'Allí donde descansan tus pasos cuando por fin llegas a casa, uno de ellos esconde una sorpresa. Mira dentro, sin miedo.',
     foto:'', pie:'' },
-  { titulo:'Curva cerrada, sigue bajando',
+  { titulo:'¡Esquís puestos, empieza el descenso!',
     pista:'Lo que nos abriga en invierno guarda algo más que calor. Revisa los bolsillos del abrigo que más te gusta verme puesto.',
     foto:'', pie:'' },
   { titulo:'Último tramo antes de la cabaña',
     pista:'Donde soñamos juntos cada noche, a tu lado y no debajo de la almohada, hay un regalo que lleva una semana aguantándose las ganas.',
     foto:'', pie:'' },
   { titulo:'¡Llegaste a la cabaña! Feliz cumpleaños',
-    pista:'Siete paradas, una montaña entera y por fin aquí. El último regalo no está escondido: cierra los ojos, cuenta hasta diez y ven a buscarme al salón.',
+    pista:'Seis paradas, un día de obras, una montaña entera y por fin aquí. El último regalo no está escondido: cierra los ojos, cuenta hasta diez y ven a buscarme al salón.',
     foto:'', pie:'' },
 ];
 
 /* =========================================================================
    ② ESCENA — posiciones en el lienzo de 1220 × 2712
    house = base de la casa · stop = punto de la ruta donde se para la pareja
-   Paradas 1-3 en telesférico, 4-7 esquiando.
+   Paradas 1-3 en telesférico, 4-6 esquiando.
    ========================================================================= */
 const W = 1220;
 const STATIONS = [
@@ -587,7 +598,6 @@ const STATIONS = [
   { house:{x:920, y:1490},  stop:{x:680, y:1340} },
   { house:{x:300, y:1790},  stop:{x:560, y:1790} },
   { house:{x:920, y:2060},  stop:{x:680, y:2060} },
-  { house:{x:300, y:2320},  stop:{x:560, y:2320} },
   { house:{x:720, y:2560},  stop:{x:400, y:2630}, final:true },
 ];
 const N = STATIONS.length;
@@ -597,8 +607,7 @@ const isCableSeg = k => k < CABLE_STATIONS - 1;
 const SKI_CURVES = {
   2: [520,1440, 760,1640],
   3: [760,1840, 460,1960],
-  4: [820,2140, 420,2200],
-  5: [700,2420, 360,2480],
+  4: [860,2220, 260,2380],
 };
 
 /* Papel de cada casa: pared y banderín de fieltro */
@@ -608,7 +617,6 @@ const HOUSE_STYLES = [
   { wall:'url(#pt-mustard)',   felt:'#26324a' },
   { wall:'url(#pt-argyle)',    felt:'#2f5d3f' },
   { wall:'url(#pt-dots-teal)', felt:'#c8352b' },
-  { wall:'url(#pt-stars)',     felt:'#b8811c' },
   { wall:'url(#pt-plaid)',     felt:'#c8352b' },   // cabaña final
 ];
 
@@ -645,8 +653,11 @@ const statuses = STATIONS.map((_, i) => {
   return a < b ? 'visited' : a === b ? 'today' : 'locked';
 });
 const currentIdx = statuses.reduce((acc, s, i) => s !== 'locked' ? i : acc, -1);
+const isPause = i => !!(PISTAS[i] && PISTAS[i].pausa);
+// Dónde está la pareja: en la última parada abierta que no sea de pausa
+const moveIdx = statuses.reduce((acc, s, i) => s !== 'locked' && !isPause(i) ? i : acc, -1);
 
-const KEY_STAGE = 'adv-cumple-stage', KEY_FOUND = 'adv-cumple-found';
+const KEY_STAGE = 'adv-cumple-stage-v2', KEY_FOUND = 'adv-cumple-found-v2';
 const store = {
   get(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch(e){ return def; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -942,7 +953,7 @@ function houseSVG(i, st){
 
   const pen = f ? 0.8 : 1;   // banderín más pequeño en la cabaña final
   return `
-  <g class="house${f ? ' final' : ''}" data-i="${i}" transform="translate(${st.house.x} ${st.house.y}) scale(${f ? 1.3 : 1})" role="button" tabindex="0">
+  <g class="house${f ? ' final' : ''}${isPause(i) ? ' pausa' : ''}" data-i="${i}" transform="translate(${st.house.x} ${st.house.y}) scale(${f ? 1.3 : 1})" role="button" tabindex="0">
     <g class="bob">
       <g class="h-paper" filter="url(#paper)">
         <rect x="46" y="-252" width="32" height="74" fill="#a4483a" ${cut}/>
@@ -968,6 +979,21 @@ function houseSVG(i, st){
         <circle cx="15" cy="-26" r="3.5" fill="${INK}"/>
         ${finalLoose}
       </g>
+      ${isPause(i) ? `
+      <!-- Pausa: valla de obras de cartulina delante de la puerta -->
+      <g class="works" filter="url(#shadow)">
+        <path d="M-84 6 V-40 M84 6 V-40" stroke="${INK}" stroke-width="5"/>
+        <rect x="-100" y="-62" width="200" height="30" rx="3" fill="url(#works-stripes)" stroke="${PAPER}" stroke-width="5" paint-order="stroke"/>
+        <g transform="translate(0 -206) rotate(-5)">
+          <path d="M0 -44 L50 40 L-50 40Z" fill="#e3a92f" stroke="${PAPER}" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+          <path d="M0 -30 L38 33 L-38 33Z" fill="none" stroke="${INK}" stroke-width="3"/>
+          <text x="0" y="28" text-anchor="middle" style="font:400 40px 'Abril Fatface',serif" fill="${INK}">!</text>
+        </g>
+        <g transform="translate(0 -14) rotate(4)">
+          <rect x="-92" y="-20" width="184" height="36" fill="#fffdf7" opacity=".95"/>
+          <text x="0" y="8" text-anchor="middle" style="font:700 26px 'Caveat',cursive" fill="#d63b2f">en obras · sin regalo</text>
+        </g>
+      </g>` : ''}
       <g transform="translate(62 -262)" class="smoke">
         <path d="M0 0 C-12 -10 12 -20 0 -30 C-12 -40 12 -50 0 -60"/>
         <path d="M0 0 C-12 -10 12 -20 0 -30 C-12 -40 12 -50 0 -60"/>
@@ -989,7 +1015,7 @@ function houseSVG(i, st){
       <!-- Bloqueada: tira de cinta con nota -->
       <g transform="translate(0 -96) rotate(-12)"><g class="lock-tape">
         <path d="M-160 -26 L-150 -19 L-160 -11 L-151 -3 L-160 5 L-150 13 L-160 26 L160 26 L150 18 L160 10 L151 2 L160 -6 L150 -14 L160 -26Z" fill="${'#efe3c1'}" opacity=".95"/>
-        <text x="0" y="12" text-anchor="middle" style="font:700 34px 'Caveat',cursive" fill="${INK}">🔒 se abre el ${d.getDate()}</text>
+        <text x="0" y="12" text-anchor="middle" style="font:700 34px 'Caveat',cursive" fill="${INK}">${isPause(i) ? `🚧 en obras el ${d.getDate()}` : `🔒 se abre el ${d.getDate()}`}</text>
       </g></g>
 
       <!-- Visitada: pegatina de corazón -->
@@ -1031,7 +1057,9 @@ function onHouse(i, el){
     el.classList.remove('shake');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('shake')));
     setTimeout(() => el.classList.remove('shake'), 650);
-    toast(`Esta casa se abre el ${fmtDate(stationDate(i))}. ¡Paciencia, amor! ❄`);
+    toast(isPause(i)
+      ? `El ${fmtDate(stationDate(i))} la pista está en obras: ese día no hay regalo 🚧`
+      : `Esta casa se abre el ${fmtDate(stationDate(i))}. ¡Paciencia, amor! ❄`);
     return;
   }
   if (statuses[i] === 'visited' && !CONFIG.PERMITIR_RELEER){
@@ -1047,9 +1075,11 @@ function onHouse(i, el){
 function faceSVG(who, x, y, r){
   const url = FOTOS[who];
   if (url){
+    // Las caras son recortes PNG con fondo transparente: se pegan tal cual,
+    // con borde blanco de tijera, como en un collage (sin recorte circular).
+    const s = r * 2.9;
     return `<g transform="translate(${x} ${y})">
-      <circle r="${r+4}" fill="${PAPER}"/>
-      <image href="${esc(url)}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-circle)"/>
+      <image href="${esc(url)}" x="${-s/2}" y="${-s*.52}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet" filter="url(#cutout)"/>
     </g>`;
   }
   const ella = who === 'ella';
@@ -1083,7 +1113,22 @@ function dollSVG(cx, who){
     <path d="M-44 -64 L-58 2 M44 -64 L60 2" stroke="${INK}" stroke-width="3"/>
     <path d="M-17 -110 Q0 -101 17 -110 L17 -101 Q0 -92 -17 -101Z" fill="url(#pt-mustard)"/>
     ${faceSVG(who, 0, -128, 23)}
-    ${hat}
+    ${FOTOS[who] ? '' : hat}
+  </g>`;
+}
+
+/* Cuerpito de papel asomado a la ventana de la cabina (abrigo, bufanda y manopla) */
+function cabinBodySVG(cx, who){
+  const ella = who === 'ella';
+  const coat = ella ? 'url(#pt-dots-red)' : 'url(#pt-stars)';
+  const cut = `stroke="${PAPER}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"`;
+  const side = ella ? -1 : 1;   // cada uno saluda hacia fuera
+  return `<g transform="translate(${cx} 0)">
+    <path d="M${side*14} 106 Q${side*27} 96 ${side*31} 78" stroke="url(#pt-stripes)" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="${side*32}" cy="74" r="6" fill="url(#pt-dots-red)" ${cut}/>
+    <path d="M-21 130 Q-22 102 0 97 Q22 102 21 130Z" fill="${coat}" ${cut}/>
+    <path d="M-12 96 Q0 103 12 96 L12 103 Q0 110 -12 103Z" fill="url(#pt-mustard)"/>
+    <path d="M${-side*5} 103 L${-side*9} 117 L${-side*2} 117Z" fill="url(#pt-mustard)"/>
   </g>`;
 }
 
@@ -1099,8 +1144,10 @@ function drawCouple(){
         <rect x="-76" y="44" width="152" height="112" rx="18" fill="#d63b2f" ${cut}/>
         <rect x="-76" y="44" width="152" height="18" rx="9" fill="url(#pt-mustard)"/>
         <rect x="-62" y="70" width="124" height="58" rx="8" fill="#fdf1cf"/>
-        ${faceSVG('ella', -26, 100, 18)}
-        ${faceSVG('el', 26, 100, 18)}
+        ${cabinBodySVG(-28, 'ella')}
+        ${cabinBodySVG(28, 'el')}
+        ${faceSVG('ella', -28, 84, 13)}
+        ${faceSVG('el', 28, 84, 13)}
         <rect x="-62" y="120" width="124" height="8" fill="#d63b2f"/>
       </g>
       <rect x="-60" y="68" width="124" height="58" rx="8" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(-3 3)"/>
@@ -1184,8 +1231,8 @@ function openModal(i){
   openIdx = i;
   const st = STATIONS[i], p = PISTAS[i] || { titulo:'Sorpresa', pista:'…' };
   card.classList.toggle('final', !!st.final);
-  $('#modal-kicker').textContent = st.final ? 'Gran final' : 'Parada';
-  $('#modal-num').textContent = st.final ? '♥' : String(i + 1);
+  $('#modal-kicker').textContent = st.final ? 'Gran final' : isPause(i) ? 'En obras' : 'Parada';
+  $('#modal-num').textContent = st.final ? '♥' : isPause(i) ? '🚧' : String(i + 1);
   $('#modal-date').textContent = fmtDate(stationDate(i));
   $('#modal-title').textContent = p.titulo;
   $('#modal-sign').textContent = CONFIG.FIRMA;
@@ -1229,7 +1276,8 @@ function closeModal(){
 function updateFoundBtn(){
   const done = found.includes(openIdx);
   btnFound.classList.toggle('done', done);
-  btnFound.textContent = done ? 'encontrado ♥' : (STATIONS[openIdx]?.final ? '¡voy a buscarte! ♥' : '¡lo encontré! ♥');
+  btnFound.textContent = isPause(openIdx) ? (done ? 'te espero ♥' : '¡te espero! ♥')
+    : done ? 'encontrado ♥' : (STATIONS[openIdx]?.final ? '¡voy a buscarte! ♥' : '¡lo encontré! ♥');
 }
 btnFound.addEventListener('click', e => {
   if (openIdx < 0) return;
@@ -1309,6 +1357,7 @@ function updatePill(){
   if (currentIdx < 0) pill.textContent = `❄ la aventura empieza el ${first}`;
   else if (statuses[N-1] === 'today') pill.textContent = '¡hoy llegas a la cabaña! baja ↓';
   else if (statuses[N-1] === 'visited') pill.textContent = 'aventura completada ♥';
+  else if (isPause(currentIdx)) pill.textContent = '🚧 pista en obras · mañana seguimos ♥';
   else pill.textContent = `parada ${currentIdx + 1} de ${N} · ¡abre la casa de hoy! ↓`;
 
   pill.addEventListener('click', () => {
@@ -1379,20 +1428,21 @@ function init(){
   setInterval(() => { if (dayKey(getNow()) !== startKey) location.reload(); }, 60000);
 
   // ¿Desde qué etapa venimos? (para animar el viaje)
+  // (la pareja no avanza a las paradas en obras: espera en la anterior)
   let prev = store.get(KEY_STAGE, null);
-  if (typeof prev !== 'number' || prev > currentIdx) prev = currentIdx;
+  if (typeof prev !== 'number' || prev > moveIdx) prev = moveIdx;
   const fromIdx = Math.max(prev, 0);
-  const toIdx = Math.max(currentIdx, 0);
+  const toIdx = Math.max(moveIdx, 0);
 
   restAt(fromIdx);
   showDoneSegments(fromIdx);
 
   const todayEl = currentIdx >= 0 && statuses[currentIdx] === 'today' ? houseEls()[currentIdx] : null;
-  const isNewStage = prev < currentIdx;
+  const isNewStage = prev < moveIdx;
 
   const arrive = () => {
     restAt(toIdx);
-    store.set(KEY_STAGE, currentIdx);
+    store.set(KEY_STAGE, moveIdx);
     if (todayEl && isNewStage){
       todayEl.classList.add('just-unlocked');
       const p = svgToPage(STATIONS[currentIdx].house.x, STATIONS[currentIdx].house.y - 150);
@@ -1436,7 +1486,7 @@ function loadPhotos(){
   const found = new Map();   // objeto → propiedad ya resuelta
   const job = (obj, key, base) => findImage(base).then(u => { found.set(obj, (found.get(obj) || []).concat(key)); obj[key] = u; });
   const jobs = Object.keys(FOTOS).map(k => job(FOTOS, k, FOTOS[k]));
-  PISTAS.forEach((p, i) => jobs.push(job(p, 'foto', p.foto || `fotos/dia${i+1}`)));
+  PISTAS.forEach((p, i) => jobs.push(job(p, 'foto', p.foto || `fotos/web/dia${i+1}.jpg`)));
   // Nunca esperar más de 2,5 s: lo que no haya llegado se queda con el dibujo
   return Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 2500))]).then(() => {
     Object.keys(FOTOS).forEach(k => { if (!(found.get(FOTOS) || []).includes(k)) FOTOS[k] = ''; });
