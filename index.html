@@ -371,7 +371,7 @@ body{
 
   <!-- ============================ HEADER ============================ -->
   <header class="hero">
-    <p class="eyebrow"><span>Adviento · 6 paradas</span></p>
+    <p class="eyebrow"><span>Adviento · 5 paradas</span></p>
 
     <h1 class="title" aria-label="Cuenta atrás para tu cumpleaños">
       <span class="w w1"><span>Cuenta</span></span>
@@ -397,7 +397,7 @@ body{
   </header>
 
   <!-- ============================ ESCENA ============================ -->
-  <svg id="scene" class="scene" viewBox="0 0 1220 2712" xmlns="http://www.w3.org/2000/svg" aria-label="Montaña de papel con seis casas">
+  <svg id="scene" class="scene" viewBox="0 0 1220 2712" xmlns="http://www.w3.org/2000/svg" aria-label="Montaña de papel con cinco casas">
     <defs>
       <!-- ---------- Papeles estampados ---------- -->
       <pattern id="pt-dots-red" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -500,7 +500,7 @@ body{
     <g id="decor"></g>      <!-- árboles, garabatos y esquiadores -->
     <g id="cable"></g>      <!-- cordel del telesférico -->
     <g id="progress"></g>   <!-- tramo recorrido -->
-    <g id="houses"></g>     <!-- las 6 casas -->
+    <g id="houses"></g>     <!-- las 5 casas -->
     <g id="marker"></g>     <!-- la pareja -->
   </svg>
 </main>
@@ -559,37 +559,35 @@ const FOTOS = {
   el:    'fotos/web/el.png',
 };
 
-/* Las 6 pistas, en orden (la 1 se abre el 9 de diciembre, la 6 el 14).
+/* Las 5 pistas, en orden (la 1 se abre el 10 de diciembre, la 5 el 14).
    "foto" (opcional) muestra una polaroid dentro de la pista; si se deja
    vacía se usa fotos/web/dia1.jpg, fotos/web/dia2.jpg… "pie" es el texto bajo la foto.
    "pausa:true" = ese día no hay regalo: la casa sale "en obras" y la pareja
-   se queda esperando en la parada anterior hasta que la pista se reabra. */
+   se queda esperando en la parada anterior hasta que la pista se reabra.
+   "hora:21" (opcional) = ese día la casa no se abre hasta las 21:00. */
 const FOTO_OBRAS = 'fotos/web/construccion.jpg';
 const PISTAS = [
   { titulo:'¡Arranca el telesférico! Primera parada: portería',
     pista:'Holaaa amorcito: hoy te toca hacer ejercicio. Baja a portería y sube tú solito lo que te espera. Lo habría escondido en casa, pero no cabía en ningún sitio (igual que lo que te amo). Qué pena no poder ayudarte a cargarlo… aunque prometo compensarte con besos cuando vuelva.',
     foto:'', pie:'' },
-  { titulo:'Pista en construcción 🚧',
-    pista:'Hoy no hay regalo, amor: no estoy en casa y la pista se ha quedado en obras hasta que yo vuelva. Espérame en la cabina, que mañana seguimos subiendo juntos.',
-    foto:FOTO_OBRAS, pie:'mañana se reabre la pista ♥', pausa:true },
-  { titulo:'¡Pista reabierta! Vistas desde lo más alto',
+  { titulo:'Vistas desde lo más alto',
     pista:'Allí donde descansan tus pasos cuando por fin llegas a casa, uno de ellos esconde una sorpresa. Mira dentro, sin miedo.',
-    foto:'', pie:'' },
+    foto:'fotos/web/dia3.jpg', pie:'', hora:21 },
   { titulo:'¡Esquís puestos, empieza el descenso!',
     pista:'Lo que nos abriga en invierno guarda algo más que calor. Revisa los bolsillos del abrigo que más te gusta verme puesto.',
-    foto:'', pie:'' },
+    foto:'fotos/web/dia4.jpg', pie:'' },
   { titulo:'Último tramo antes de la cabaña',
     pista:'Donde soñamos juntos cada noche, a tu lado y no debajo de la almohada, hay un regalo que lleva una semana aguantándose las ganas.',
-    foto:'', pie:'' },
+    foto:'fotos/web/dia5.jpg', pie:'' },
   { titulo:'¡Llegaste a la cabaña! Feliz cumpleaños',
-    pista:'Seis paradas, un día de obras, una montaña entera y por fin aquí. El último regalo no está escondido: cierra los ojos, cuenta hasta diez y ven a buscarme al salón.',
-    foto:'', pie:'' },
+    pista:'Cinco paradas, una montaña entera y por fin aquí. El último regalo no está escondido: cierra los ojos, cuenta hasta diez y ven a buscarme al salón.',
+    foto:'fotos/web/dia6.jpg', pie:'' },
 ];
 
 /* =========================================================================
    ② ESCENA — posiciones en el lienzo de 1220 × 2712
    house = base de la casa · stop = punto de la ruta donde se para la pareja
-   Paradas 1-3 en telesférico, 4-6 esquiando.
+   Paradas 1-3 en telesférico, 4-5 esquiando.
    ========================================================================= */
 const W = 1220;
 const STATIONS = [
@@ -597,7 +595,6 @@ const STATIONS = [
   { house:{x:300, y:1220},  stop:{x:560, y:1060} },
   { house:{x:920, y:1490},  stop:{x:680, y:1340} },
   { house:{x:300, y:1790},  stop:{x:560, y:1790} },
-  { house:{x:920, y:2060},  stop:{x:680, y:2060} },
   { house:{x:720, y:2560},  stop:{x:400, y:2630}, final:true },
 ];
 const N = STATIONS.length;
@@ -606,8 +603,7 @@ const isCableSeg = k => k < CABLE_STATIONS - 1;
 
 const SKI_CURVES = {
   2: [520,1440, 760,1640],
-  3: [760,1840, 460,1960],
-  4: [860,2220, 260,2380],
+  3: [880,1980, 220,2320],
 };
 
 /* Papel de cada casa: pared y banderín de fieltro */
@@ -616,7 +612,6 @@ const HOUSE_STYLES = [
   { wall:'url(#pt-gingham)',   felt:'#c8352b' },
   { wall:'url(#pt-mustard)',   felt:'#26324a' },
   { wall:'url(#pt-argyle)',    felt:'#2f5d3f' },
-  { wall:'url(#pt-dots-teal)', felt:'#c8352b' },
   { wall:'url(#pt-plaid)',     felt:'#c8352b' },   // cabaña final
 ];
 
@@ -625,7 +620,8 @@ const HEART = 'M0 12 C-16 0 -18 -11 -10 -16 C-5 -19 0 -15 0 -11 C0 -15 5 -19 10 
 
 /* =========================================================================
    ③ FECHAS Y ESTADO
-   Pruebas:  ?hoy=2026-12-10  simula una fecha  ·  ?reset  borra el progreso
+   Pruebas:  ?hoy=2026-12-10  simula una fecha  ·  &hora=20  simula una hora
+             ?reset  borra el progreso
    ========================================================================= */
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -636,7 +632,8 @@ function getNow(){
   const p = params.get('hoy');
   if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)){
     const [y,m,d] = p.split('-').map(Number);
-    return new Date(y, m-1, d, real.getHours(), real.getMinutes(), real.getSeconds());
+    const h = params.has('hora') ? Number(params.get('hora')) : real.getHours();
+    return new Date(y, m-1, d, h, real.getMinutes(), real.getSeconds());
   }
   return real;
 }
@@ -648,16 +645,23 @@ const YEAR = CONFIG.ANIO || NOW0.getFullYear();
 const BIRTHDAY = new Date(YEAR, CONFIG.MES_CUMPLE-1, CONFIG.DIA_CUMPLE);
 const stationDate = i => new Date(YEAR, CONFIG.MES_CUMPLE-1, CONFIG.DIA_CUMPLE - (N-1-i));
 
-const statuses = STATIONS.map((_, i) => {
-  const a = dayKey(stationDate(i)), b = dayKey(NOW0);
-  return a < b ? 'visited' : a === b ? 'today' : 'locked';
-});
+const unlockHour = i => (PISTAS[i] && PISTAS[i].hora) || 0;
+const hourFmt = h => `${String(h).padStart(2,'0')}:00`;
+const statusOf = (i, now) => {
+  const a = dayKey(stationDate(i)), b = dayKey(now);
+  if (a < b) return 'visited';
+  if (a > b) return 'locked';
+  return now.getHours() < unlockHour(i) ? 'locked' : 'today';
+};
+const statuses = STATIONS.map((_, i) => statusOf(i, NOW0));
+// Casa de hoy que aún espera su hora (p. ej. hasta las 21:00)
+const waitingIdx = STATIONS.findIndex((_, i) => dayKey(stationDate(i)) === dayKey(NOW0) && statuses[i] === 'locked');
 const currentIdx = statuses.reduce((acc, s, i) => s !== 'locked' ? i : acc, -1);
 const isPause = i => !!(PISTAS[i] && PISTAS[i].pausa);
 // Dónde está la pareja: en la última parada abierta que no sea de pausa
 const moveIdx = statuses.reduce((acc, s, i) => s !== 'locked' && !isPause(i) ? i : acc, -1);
 
-const KEY_STAGE = 'adv-cumple-stage-v2', KEY_FOUND = 'adv-cumple-found-v2';
+const KEY_STAGE = 'adv-cumple-stage-v3', KEY_FOUND = 'adv-cumple-found-v3';
 const store = {
   get(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch(e){ return def; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -1041,7 +1045,7 @@ function drawHouses(){
   houseEls().forEach((el, i) => {
     el.classList.add(statuses[i]);
     if (found.includes(i)) el.classList.add('found');
-    const when = fmtDate(stationDate(i));
+    const when = fmtDate(stationDate(i)) + (unlockHour(i) ? ` a las ${hourFmt(unlockHour(i))}` : '');
     el.setAttribute('aria-label', statuses[i] === 'locked'
       ? `Casa ${i+1}, bloqueada hasta el ${when}` : `Casa ${i+1}, ${when}: abrir pista`);
     el.addEventListener('click', () => onHouse(i, el));
@@ -1059,7 +1063,9 @@ function onHouse(i, el){
     setTimeout(() => el.classList.remove('shake'), 650);
     toast(isPause(i)
       ? `El ${fmtDate(stationDate(i))} la pista está en obras: ese día no hay regalo 🚧`
-      : `Esta casa se abre el ${fmtDate(stationDate(i))}. ¡Paciencia, amor! ❄`);
+      : i === waitingIdx
+        ? `Esta casa se abre hoy a las ${hourFmt(unlockHour(i))}. ¡Paciencia, amor! ❄`
+        : `Esta casa se abre el ${fmtDate(stationDate(i))}${unlockHour(i) ? ` a las ${hourFmt(unlockHour(i))}` : ''}. ¡Paciencia, amor! ❄`);
     return;
   }
   if (statuses[i] === 'visited' && !CONFIG.PERMITIR_RELEER){
@@ -1077,9 +1083,9 @@ function faceSVG(who, x, y, r){
   if (url){
     // Las caras son recortes PNG con fondo transparente: se pegan tal cual,
     // con borde blanco de tijera, como en un collage (sin recorte circular).
-    const s = r * 2.9;
+    const s = r * 5;
     return `<g transform="translate(${x} ${y})">
-      <image href="${esc(url)}" x="${-s/2}" y="${-s*.52}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet" filter="url(#cutout)"/>
+      <image href="${esc(url)}" x="${-s/2}" y="${-s*.6}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet" filter="url(#cutout)"/>
     </g>`;
   }
   const ella = who === 'ella';
@@ -1099,9 +1105,6 @@ function dollSVG(cx, who){
   const coat = ella ? 'url(#pt-dots-red)' : 'url(#pt-stars)';
   const legs = ella ? 'url(#pt-holly)' : 'url(#pt-chevron)';
   const cut4 = `stroke="${PAPER}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"`;
-  const hat = ella
-    ? `<path d="M-25 -136 Q-20 -164 6 -180 Q2 -160 25 -136Z" fill="url(#pt-argyle)" ${cut4}/><circle cx="6" cy="-182" r="8" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`
-    : `<path d="M-25 -134 Q-25 -168 0 -168 Q25 -168 25 -134Z" fill="#2f5d3f" ${cut4}/><rect x="-26" y="-140" width="52" height="10" rx="3" fill="#3f7a4f"/><circle cx="0" cy="-170" r="9" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`;
   return `<g transform="translate(${cx} 0)">
     <path d="M-54 2 L56 2 Q70 2 72 -12 L64 -14 Q62 -6 54 -6 L-54 -6Z" fill="url(#pt-wood)" ${cut4}/>
     <path d="M-18 -6 L-14 -54 L2 -54 L-2 -6Z M4 -6 L6 -54 L22 -54 L20 -6Z" fill="${legs}" ${cut4}/>
@@ -1112,6 +1115,18 @@ function dollSVG(cx, who){
     <circle cx="-44" cy="-64" r="9" fill="url(#pt-dots-red)" ${cut4}/><circle cx="44" cy="-64" r="9" fill="url(#pt-dots-red)" ${cut4}/>
     <path d="M-44 -64 L-58 2 M44 -64 L60 2" stroke="${INK}" stroke-width="3"/>
     <path d="M-17 -110 Q0 -101 17 -110 L17 -101 Q0 -92 -17 -101Z" fill="url(#pt-mustard)"/>
+  </g>`;
+}
+
+/* Cabeza del muñeco: se dibuja aparte, después de los dos cuerpos,
+   para que ningún bastón ni brazo quede por encima de las caras */
+function dollHeadSVG(cx, who){
+  const ella = who === 'ella';
+  const cut4 = `stroke="${PAPER}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"`;
+  const hat = ella
+    ? `<path d="M-25 -136 Q-20 -164 6 -180 Q2 -160 25 -136Z" fill="url(#pt-argyle)" ${cut4}/><circle cx="6" cy="-182" r="8" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`
+    : `<path d="M-25 -134 Q-25 -168 0 -168 Q25 -168 25 -134Z" fill="#2f5d3f" ${cut4}/><rect x="-26" y="-140" width="52" height="10" rx="3" fill="#3f7a4f"/><circle cx="0" cy="-170" r="9" fill="#fffdf7" stroke="#d8d2c4" stroke-width="1.5"/>`;
+  return `<g transform="translate(${cx} 0)">
     ${faceSVG(who, 0, -128, 23)}
     ${FOTOS[who] ? '' : hat}
   </g>`;
@@ -1146,18 +1161,22 @@ function drawCouple(){
         <rect x="-62" y="70" width="124" height="58" rx="8" fill="#fdf1cf"/>
         ${cabinBodySVG(-28, 'ella')}
         ${cabinBodySVG(28, 'el')}
-        ${faceSVG('ella', -28, 84, 13)}
-        ${faceSVG('el', 28, 84, 13)}
         <rect x="-62" y="120" width="124" height="8" fill="#d63b2f"/>
       </g>
       <rect x="-60" y="68" width="124" height="58" rx="8" fill="none" stroke="${INK}" stroke-width="3.5" transform="translate(-3 3)"/>
       <path d="M-70 142 Q0 150 72 140" stroke="${INK}" stroke-width="3" fill="none"/>
+      <g filter="url(#shadow)">
+        ${faceSVG('ella', -28, 84, 13)}
+        ${faceSVG('el', 28, 84, 13)}
+      </g>
       <g transform="translate(0 76) scale(.6)"><path d="${HEART}" fill="#d63b2f" stroke="${PAPER}" stroke-width="3" paint-order="stroke"/></g>
     </g></g>
     <g id="m-ski"><g id="m-ski-pose">
       <g transform="scale(1.15)" filter="url(#shadow)">
         ${dollSVG(-36, 'ella')}
         ${dollSVG(38, 'el')}
+        ${dollHeadSVG(-36, 'ella')}
+        ${dollHeadSVG(38, 'el')}
       </g>
       <g transform="translate(0 -236)"><g class="float-heart"><g transform="scale(1.4)">${doodle(HEART, '#f09bb0', { dx:3, dy:2, sw:2.5 })}</g></g></g>
     </g></g>
@@ -1354,7 +1373,8 @@ function updateCountdown(){
 function updatePill(){
   const pill = $('#pill');
   const first = fmtDate(stationDate(0));
-  if (currentIdx < 0) pill.textContent = `❄ la aventura empieza el ${first}`;
+  if (waitingIdx >= 0) pill.textContent = `❄ la casa de hoy se abre a las ${hourFmt(unlockHour(waitingIdx))}`;
+  else if (currentIdx < 0) pill.textContent = `❄ la aventura empieza el ${first}`;
   else if (statuses[N-1] === 'today') pill.textContent = '¡hoy llegas a la cabaña! baja ↓';
   else if (statuses[N-1] === 'visited') pill.textContent = 'aventura completada ♥';
   else if (isPause(currentIdx)) pill.textContent = '🚧 pista en obras · mañana seguimos ♥';
@@ -1423,9 +1443,12 @@ function init(){
   setInterval(updateCountdown, 1000);
   startSnow();
 
-  // Si cambia el día con la página abierta, recarga para desbloquear
-  const startKey = dayKey(getNow());
-  setInterval(() => { if (dayKey(getNow()) !== startKey) location.reload(); }, 60000);
+  // Si cambia el día (o llega la hora de una casa) con la página abierta, recarga para desbloquear
+  const startKey = statuses.join();
+  setInterval(() => {
+    const now = getNow();
+    if (STATIONS.map((_, i) => statusOf(i, now)).join() !== startKey) location.reload();
+  }, 60000);
 
   // ¿Desde qué etapa venimos? (para animar el viaje)
   // (la pareja no avanza a las paradas en obras: espera en la anterior)
