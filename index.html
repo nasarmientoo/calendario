@@ -331,6 +331,13 @@ body{
 .modal-clue span{display:inline-block}
 .modal.open .modal-clue span{animation:wordIn .5s calc(.45s + var(--d) * 45ms) both}
 @keyframes wordIn{from{opacity:0;transform:translateY(6px) rotate(-3deg)}to{opacity:1;transform:none}}
+/* Carta del último día: misma letra a mano, sobre las rayas del cuaderno */
+.modal-letter{display:none;margin-top:32px;font:500 23px/32px 'Caveat',cursive;color:var(--ink)}
+.modal-letter.show{display:block}
+.modal-letter p{margin:0 0 32px}
+.modal-letter p:first-child{font-weight:700;color:var(--red)}
+.modal-letter p:nth-last-child(-n+3){font-weight:700;color:var(--red);margin-bottom:0}
+.modal.open .modal-letter p{animation:wordIn .7s calc(1.2s + var(--d) * 120ms) both}
 .modal-sign{font:700 21px/32px 'Caveat',cursive;color:var(--red);margin-top:6px}
 
 .modal-actions{display:flex;align-items:center;gap:14px;margin-top:18px}
@@ -520,6 +527,7 @@ body{
       <h2 class="modal-title" id="modal-title"></h2>
       <figure class="polaroid" id="modal-photo"><img alt="" id="modal-img"><figcaption id="modal-cap"></figcaption></figure>
       <p class="modal-clue" id="modal-clue"></p>
+      <div class="modal-letter" id="modal-letter"></div>
       <p class="modal-sign" id="modal-sign"></p>
       <div class="modal-actions">
         <button class="btn-found" id="btn-found" type="button">¡Lo encontré! ♥</button>
@@ -568,7 +576,7 @@ const FOTOS = {
 const FOTO_OBRAS = 'fotos/web/construccion.jpg';
 const PISTAS = [
   { titulo:'¡Arranca el telesférico! Primera parada: portería',
-    pista:'Holaaa amorcito: hoy te toca hacer ejercicio. Baja a portería y sube tú solito lo que te espera. Lo habría escondido en casa, pero no cabía en ningún sitio (igual que lo que te amo). Qué pena no poder ayudarte a cargarlo… aunque prometo compensarte con besos cuando vuelva.',
+    pista:'Holaaa hoy te toca hacer ejercicio. Baja a portería y sube tú solito lo que te espera. Lo habría escondido en casa, pero no cabía en ningún sitio. Qué pena no poder ayudarte a cargarlo… aunque prometo compensarte cuando vuelva.',
     foto:'', pie:'' },
   { titulo:'Pista en construcción 🚧',
     pista:'Hoy no hay regalo',
@@ -580,8 +588,40 @@ const PISTAS = [
     pista:'¿Te acuerdas de lo que te regalé en Navidad hace dos años? Ve a buscarlo donde guardamos los bolsos justo a su lado te espera algo para jugar conmigo',
     foto:'fotos/web/dia5.jpg', pie:'' },
   { titulo:'¡Llegaste a la cabaña! Feliz cumpleaños',
-    pista:'Cinco paradas, un día de obras, una montaña entera y por fin aquí. Después de tanto esquí toca descansar como se merece: agua calentita, burbujas y cero prisas, tú y yo juntos',
-    foto:'fotos/web/dia6.jpg', pie:'' },
+    pista:'Después de tanto esquí toca descansar como se merece: agua calentita, burbujas y cero prisas, tú y yo juntos, pero primero una cartita:',
+    foto:'fotos/web/dia6.jpg', pie:'',
+    // Carta del último día: cada párrafo separado por una línea en blanco
+    carta:`Nico,
+
+Esta es la primera carta que te escribo y, curiosamente, siento que no tengo suficientes palabras para expresar todo lo que quisiera decirte.
+
+Miro hacia atrás y me encuentro conmigo misma en tantos lugares, viviendo tantas versiones de mí, sintiendo cosas tan distintas. Y entonces pienso en cómo estás tú en muchas de ellas, con tanta vida, con esa manera tan tuya de ser. Yo venía con un molde en la cabeza, con una idea de lo que quería encontrar, y tú llegaste sin necesidad de ajustarte a nada. Simplemente encajaste.
+
+Recuerdo el día en que nos cruzamos. Me rendí a tus ojos y a tu sonrisa y, aunque entonces no podía saberlo, de alguna manera sentí que había algo de destino en ellos.
+
+Hoy, por tercer año consecutivo, celebro tu vida y le agradezco al universo que nuestros caminos se hayan encontrado. No ha sido un recorrido fácil, hemos tenido bajos y altos. Pero, sobre todo, ha sido un camino lleno de aprendizajes. Contigo no solo he aprendido a conocer a otra persona, también he descubierto partes de mí que quizás nunca habría encontrado de otra manera.
+
+Siento que durante este tiempo les hemos dado espacio a muchas emociones, al miedo, a la felicidad, a la tristeza, a la rabia, a la distancia y, después de todo, al reencuentro. Hemos sido muchas cosas, hemos cambiado y hemos aprendido, a veces de las maneras más difíciles.
+
+Y hoy, aunque todavía tengamos muchas dudas sobre la mesa, siento que hemos llegado a algo importante, más que elegirnos, estamos aprendiendo a elegir estar bien. Y resulta que, cuando pienso en lo que significa estar bien, inevitablemente aparece la idea de estar a tu lado.
+
+¿Cómo se empieza de nuevo con la misma persona? No lo sé. Quizás no se trata de volver al principio ni de intentar ser quienes éramos antes, sino de permitirnos descubrir quiénes somos ahora. Y pienso que, así como alguna vez les dimos espacio al miedo, a la tristeza y a la incertidumbre, también podemos abrirles la puerta a la novedad, a la curiosidad, a la admiración, a la complicidad, al respeto y al cuidado. A seguir descubriéndonos, incluso cuando creemos que ya lo sabemos todo del otro.
+
+Como te decía en mi dedicatoria, juntos hemos construido nuestro propio país, con nuestras reglas, nuestras costumbres y nuestras pequeñas contradicciones. Un lugar hecho de sábados de feria, tardes de café con leche de soja, juegos que solo nosotros entendemos y esa manera tan nuestra de hacernos felices a través de la comida. Aunque debo decir que todavía hay algunas cosas que necesitan una reforma urgente, como tu terrible costumbre de volverte tan aburrido antes de dormir y, para rematar, querer madrugar al día siguiente.
+
+Pero también hay tantas cosas de ti que admiro. Me gusta esa manera que tienes de mantenerte firme en tus ideales, incluso cuando a veces no tienes demasiados argumentos para defenderlos (aunque tú estés convencido de lo contrario). Admiro que seas capaz de reconocer tus errores y pedir perdón, que tengas la disciplina de perseguir tus metas y la claridad para saber hacia dónde quieres ir.
+
+Admiro tu constancia, tu manera de tomarte en serio las cosas que te importan y esa mezcla tan particular de terquedad y nobleza que te hace ser tú.
+
+No sé exactamente qué nos espera ni pretendo tener todas las respuestas. Pero sí sé que me sigue dando curiosidad la vida contigo. Me emociona pensar en las versiones de nosotros que todavía no conocemos, en los lugares que nos faltan por descubrir y en todas esas pequeñas cosas que, sin darnos cuenta, terminarán convirtiéndose en nuestra historia personal.
+
+Hoy celebro tu vida, pero también celebro la suerte de poder conocerla tan de cerca. Celebro lo que eres, lo que has construido, lo que sueñas y todo lo que todavía nos queda por vivir si así lo quiere el destino
+
+Feliz cumpleaños
+
+Que nunca nos falten las ganas de descubrirnos y sobre todo de reírnos
+
+Te amo mucho` },
 ];
 
 /* =========================================================================
@@ -1072,7 +1112,17 @@ function onHouse(i, el){
     toast('Esta parada ya la visitaste ♥');
     return;
   }
-  openModal(i);
+  if (traveling) return;   // ya van de camino: un clic a la vez
+  if (i === markerIdx || reducedMotion){
+    restAt(i); markerIdx = i;
+    openModal(i);
+    return;
+  }
+  traveling = true;
+  travel(markerIdx, i, { fast: true, cam: false }).then(() => {
+    restAt(i); markerIdx = i; traveling = false;
+    setTimeout(() => openModal(i), 250);
+  });
 }
 
 /* =========================================================================
@@ -1216,29 +1266,41 @@ function follow(y, k = .08){
 }
 const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
-function travelSegment(k){
+/* Recorre el tramo k (de la parada k a la k+1). back = al revés (k+1 → k).
+   fast = viaje corto al hacer clic en una casa. */
+function travelSegment(k, { back = false, fast = false, cam = true } = {}){
   return new Promise(resolve => {
     const p = segPaths[k], L = p.getTotalLength();
     const mode = isCableSeg(k) ? 'gondola' : 'ski';
-    const dur = isCableSeg(k) ? 2400 : 2800;
+    const dur = (isCableSeg(k) ? 2400 : 2800) * (fast ? .55 : 1);
     const t0 = performance.now();
     function frame(now){
       const t = Math.min(1, (now - t0) / dur), e = ease(t);
-      const pt = p.getPointAtLength(L * e);
-      const ah = p.getPointAtLength(Math.min(L, L * e + 3));
-      const ab = p.getPointAtLength(Math.max(0, L * e - 3));
-      const dx = ah.x - ab.x, dy = ah.y - ab.y;
+      const s = back ? 1 - e : e;
+      const pt = p.getPointAtLength(L * s);
+      const ah = p.getPointAtLength(Math.min(L, L * s + 3));
+      const ab = p.getPointAtLength(Math.max(0, L * s - 3));
+      let dx = ah.x - ab.x, dy = ah.y - ab.y;
+      if (back){ dx = -dx; dy = -dy; }
       setMarker(pt.x, pt.y, mode, Math.atan2(dy, dx) * 180 / Math.PI, dx >= 0 ? 1 : -1);
-      p.style.strokeDashoffset = L * (1 - e);
-      follow(pt.y);
+      // el rastro solo se dibuja hacia delante y nunca se borra
+      if (!back){
+        const cur = parseFloat(p.style.strokeDashoffset) || 0;
+        p.style.strokeDashoffset = Math.min(cur, L * (1 - e));
+      }
+      if (cam) follow(pt.y);
       if (t < 1) requestAnimationFrame(frame); else resolve();
     }
     requestAnimationFrame(frame);
   });
 }
-async function travel(from, to){
-  for (let k = from; k < to; k++) await travelSegment(k);
+async function travel(from, to, opts = {}){
+  if (to >= from) for (let k = from; k < to; k++) await travelSegment(k, opts);
+  else for (let k = from - 1; k >= to; k--) await travelSegment(k, { ...opts, back: true });
 }
+
+/* Dónde está la pareja ahora y si va de viaje */
+let markerIdx = 0, traveling = false;
 
 /* =========================================================================
    ⑧ MODAL
@@ -1270,6 +1332,19 @@ function openModal(i){
     clue.appendChild(s);
     clue.appendChild(document.createTextNode(' '));
   });
+
+  // Carta (solo si la parada la tiene): párrafos escritos en el cuaderno
+  const letter = $('#modal-letter');
+  letter.innerHTML = '';
+  letter.classList.toggle('show', !!p.carta);
+  if (p.carta){
+    p.carta.trim().split(/\n\s*\n/).forEach((par, j) => {
+      const el = document.createElement('p');
+      el.textContent = par.trim();
+      el.style.setProperty('--d', j);
+      letter.appendChild(el);
+    });
+  }
 
   updateFoundBtn();
   lastFocus = document.activeElement;
@@ -1458,6 +1533,7 @@ function init(){
   const toIdx = Math.max(moveIdx, 0);
 
   restAt(fromIdx);
+  markerIdx = fromIdx;
   showDoneSegments(fromIdx);
 
   const todayEl = currentIdx >= 0 && statuses[currentIdx] === 'today' ? houseEls()[currentIdx] : null;
@@ -1465,6 +1541,7 @@ function init(){
 
   const arrive = () => {
     restAt(toIdx);
+    markerIdx = toIdx; traveling = false;
     store.set(KEY_STAGE, moveIdx);
     if (todayEl && isNewStage){
       todayEl.classList.add('just-unlocked');
@@ -1475,6 +1552,7 @@ function init(){
   };
 
   if (toIdx > fromIdx && !reducedMotion){
+    traveling = true;   // no se puede hacer clic en casas hasta que lleguen
     setTimeout(() => {
       const p = svgToPage(0, STATIONS[fromIdx].stop.y);
       if (fromIdx > 0) window.scrollTo({ top: p.y - innerHeight * .45, behavior:'smooth' });
